@@ -1,76 +1,177 @@
-# Rahul Chanda Sil — Developer Portfolio
+<div align="center">
 
-A premium, production-ready portfolio built for Backend / Full Stack Developer
-job applications.
+# 🚀 Rahul Chanda Sil – Developer Portfolio
 
-## Tech Stack
+A modern, responsive, and production-ready developer portfolio showcasing my skills, projects, and experience as a **Backend Developer**, **MERN Stack Developer**, and **Frontend Developer**.
 
-- **React 19** + **TypeScript**
-- **Vite** (build tool, dev server)
-- **Tailwind CSS v4** (CSS-first theme via `@theme`)
-- **Framer Motion** (animations)
-- **React Icons** + **Lucide React** (icons)
-- **React Router DOM** (routing, lazy-loaded pages)
+🌐 **Live Portfolio:** https://portfolio-ten-mocha-jb189eln2j.vercel.app
 
-## Getting Started
+[![Live Demo](https://img.shields.io/badge/Live-Demo-3B82F6?style=for-the-badge&logo=vercel&logoColor=white)](https://portfolio-ten-mocha-jb189eln2j.vercel.app)
+[![GitHub](https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github)](https://github.com/rahulchandasil)
+
+</div>
+
+---
+
+## 📖 Overview
+
+This portfolio was built to showcase my work, technical skills, and full-stack development experience. It features a modern UI, smooth animations, responsive design, and highlights projects such as **NextCart AI**, **Kanban Board**, and **Zomato Reel Platform**.
+
+---
+
+## ✨ Features
+
+- 🎨 Modern and responsive UI
+- ⚡ Fast performance with Vite
+- 📱 Mobile-first responsive design
+- 🌙 Elegant dark theme
+- ✨ Smooth Framer Motion animations
+- 📄 Resume download
+- 📂 Featured projects showcase
+- 📧 Contact section
+- 🔍 SEO optimized
+- ♿ Accessibility-friendly
+- 🚀 Production-ready architecture
+
+---
+
+## 🛠️ Tech Stack
+
+### Frontend
+- React 19
+- TypeScript
+- Vite
+- Tailwind CSS v4
+- Framer Motion
+- React Router DOM
+
+### UI & Icons
+- React Icons
+- Lucide React
+
+### Development Tools
+- Git
+- GitHub
+- VS Code
+
+---
+
+## 📂 Project Structure
+
+text
+src/
+├── assets/
+├── components/
+│   ├── common/
+│   └── ui/
+├── data/
+├── hooks/
+├── layouts/
+├── lib/
+├── pages/
+├── sections/
+├── types/
+└── utils/
+
+---
+
+## 🚀 Getting Started
+
+### Clone the Repository
+
+bash
+git clone https://github.com/rahulchandasil/portfolio.git
+
+
+### Navigate to the Project
+
+bash
+cd portfolio
+
+
+### Install Dependencies
+
+bash
+npm install
+
+
+### Start Development Server
+
+bash
+npm run dev
+
+
+### Build for Production
 
 ```bash
-npm install
-npm run dev       # start dev server (http://localhost:5173)
-npm run build     # type-check + production build -> dist/
-npm run preview   # preview the production build locally
+npm run build
 ```
 
-## Resume
+### Preview Production Build
 
-Your resume PDF is already included at `public/resume.pdf` and wired up to
-both "Download Resume" buttons (navbar + hero). Replace that file to update it.
+bash
+npm run preview
 
-## Project Structure
 
-```
-src/
-  components/
-    ui/        Reusable primitives (Button, IconButton)
-    common/     Shared building blocks (FadeIn, SectionHeading, FloatingBlobs, TerminalWindow)
-  layouts/      App shell (Navbar, MainLayout)
-  sections/     Page sections (HeroSection, AboutSection, ...)
-  pages/        Route-level pages (Home)
-  hooks/        Reusable hooks (scroll-spy, rotating text, body-scroll lock...)
-  lib/          Utilities shared with UI code (cn() classname merge)
-  data/         Typed content (site config, nav, socials, about copy)
-  types/        Shared TypeScript interfaces
-  utils/        Small standalone helpers (smooth-scroll)
-  assets/       Static images/media
-```
+---
 
-## Design System
+## 🎨 Design Highlights
 
-| Token       | Value      | Usage                          |
-|-------------|------------|---------------------------------|
-| `--color-bg`| `#0B0F19`  | Page background                 |
-| `--color-primary` | `#3B82F6` | Primary CTAs, links       |
-| `--color-secondary` | `#8B5CF6` | Gradient accent          |
-| `--color-accent` | `#06B6D4` | Highlights, active states  |
-| `--color-text` | `#F8FAFC` | Body/heading text            |
+- Modern Glassmorphism UI
+- Smooth Scroll Animations
+- Responsive Layout
+- Clean Typography
+- Reusable Components
+- Component-Based Architecture
+- TypeScript Support
+- SEO Friendly
 
-Fonts: **Space Grotesk** (display), **Inter** (body), **JetBrains Mono**
-(the recurring "developer console" motif used in eyebrows, the logo mark,
-and the terminal-style visual in About).
+---
 
-## Status
+## 📄 Resume
 
-✅ Project setup · ✅ Theme · ✅ Navbar · ✅ Hero · ✅ About
-✅ Skills · ✅ Projects · ✅ Experience/Education · ✅ Contact · ✅ Footer
+The resume is available in:
 
-All content is sourced from the provided resume. To update it, edit the
-files in `src/data/` (`site.ts`, `about.ts`, `skills.ts`, `projects.ts`,
-`experience.ts`, `socials.ts`) - no component code needs to change.
+text
+public/resume.pdf
 
-## Accessibility & Performance Notes
+Simply replace this file whenever you update your resume.
 
-- Visible focus rings (`:focus-visible`) throughout
-- `prefers-reduced-motion` respected globally and in individual animations
-- Route-level code splitting via `React.lazy`
-- Semantic landmarks (`<header>`, `<main>`, `<nav>`) and descriptive `aria-label`s
-- SEO meta tags (title, description, Open Graph, Twitter Card) in `index.html`
+---
+
+## 📌 Featured Projects
+
+### 🛒 NextCart AI
+AI-powered MERN Stack e-commerce platform with authentication, Razorpay integration, AI product recommendations, shopping cart, wishlist, admin dashboard, and responsive UI.
+
+### 📋 Kanban Board
+Task management application with drag-and-drop functionality and modern React architecture.
+
+### 🍽️ Zomato Reel Platform
+Interactive food discovery platform inspired by short-form content experiences.
+
+---
+
+## 📬 Contact
+
+📧 Email: ** rahulsil930@gmail.com**
+
+🌐 Portfolio: https://portfolio-ten-mocha-jb189eln2j.vercel.app
+
+💼 LinkedIn: www.linkedin.com/in/rahul-sil-891070170
+
+🐙 GitHub: https://github.com/rahulchandasil
+
+---
+
+## ⭐ Support
+
+If you like this project, consider giving it a **⭐ Star** on GitHub!
+
+---
+
+<div align="center">
+
+Made with ❤️ using React, TypeScript, Tailwind CSS & Framer Motion
+
+</div>
