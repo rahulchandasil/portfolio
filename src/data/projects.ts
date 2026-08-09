@@ -1,61 +1,55 @@
-import { ShoppingCart, KanbanSquare } from "lucide-react";
+import {
+  ShoppingCart,
+  KanbanSquare,
+  Utensils,
+  ShoppingBag,
+  Code,
+} from "lucide-react";
 import type { Project } from "@/types";
-
+import nextcart from "../assets/images/nextcart.png";
 export const PROJECTS: Project[] = [
   {
     id: "nextcart-ai",
     title: "NextCart AI",
     description:
-      "AI-powered e-commerce platform with secure JWT + Google OAuth flows, Razorpay checkout, role-based access, smart search, and a conversational shopping assistant — designed to feel premium and production-ready.",
+      "AI-powered full-stack e-commerce platform built with the MERN stack.",
+    image: nextcart,
     tags: [
-      "React",
+      "React.js",
       "Redux Toolkit",
+      "Tailwind CSS",
       "Node.js",
       "Express.js",
       "MongoDB",
+      "Mongoose",
       "JWT",
-      "ImageKit",
+      "Google OAuth",
       "Razorpay",
+      "ImageKit",
       "OpenRouter AI",
-      "Bootstrap",
-      "Tailwind CSS",
     ],
     features: [
-      "AI Product Recommendation",
       "AI Shopping Assistant",
-      "AI Smart Search",
+      "Smart Product Recommendations",
       "JWT Authentication",
       "Google OAuth",
-      "Role-Based Access",
       "Shopping Cart",
       "Wishlist",
-      "Admin Dashboard",
       "Order Management",
-      "Product Management",
-      "Category Management",
-      "Image Upload",
-      "Razorpay Payment",
-      "Responsive UI",
-      "REST APIs",
-      "Modern Dashboard",
+      "Razorpay Payment Gateway",
+      "Admin Dashboard",
+      "Sales Analytics",
+      "AI Admin Assistant",
+      "Email Verification",
+      "Password Reset",
     ],
-    techStack: [
-      "React",
-      "Redux Toolkit",
-      "Tailwind CSS",
-      "Bootstrap",
-      "Node.js",
-      "Express.js",
-      "MongoDB",
-      "JWT",
-      "ImageKit",
-      "Razorpay",
-      "OpenRouter AI",
-    ],
+    // The instructions say emphasize: E-commerce + Authentication + Payments + AI + Admin Dashboard
+    // We can stick these into the techStack array for now, or display them in the description/UI.
+    // I'll keep them as highlight areas for the featured UI.
     githubUrl: "https://github.com/rahulchandasil/NexaCart",
-    frontendUrl: "https://github.com/rahulchandasil/NexaCart",
-    backendUrl: "https://github.com/rahulchandasil/NexaCart",
-    liveUrl: "https://ecommerce-frontend-eta-jet.vercel.app",
+    frontendUrl: "https://github.com/rahulchandasil/NextCart-frontend",
+    backendUrl: "https://github.com/rahulchandasil/NextCart-backend",
+    liveUrl: "https://ecommerce-frontend-eta-jet.vercel.app/",
     featured: true,
     icon: ShoppingCart,
   },
@@ -63,8 +57,8 @@ export const PROJECTS: Project[] = [
     id: "kanban-board",
     title: "Kanban Board",
     description:
-      "A polished task-management system with drag-and-drop workflow, collaborative board organization, and secure, per-user protected workspaces.",
-    tags: ["React", "Supabase", "JavaScript", "Responsive UI"],
+      "A task-management system with drag-and-drop workflow, collaborative board organization, and secure workspaces. Demonstrates Project Management + Authentication + Database capabilities.",
+    tags: ["Next.js", "React.js", "Supabase"],
     features: [
       "Drag & Drop Board",
       "Task Workflow Management",
@@ -74,5 +68,37 @@ export const PROJECTS: Project[] = [
     githubUrl: "https://github.com/rahulchandasil/kanban-board",
     liveUrl: "https://kanban-board-ochre-iota.vercel.app",
     icon: KanbanSquare,
+  },
+  {
+    id: "food-order",
+    title: "Food Order Application",
+    description:
+      "A complete food ordering platform built for a seamless user experience. Demonstrates Food Ordering + Responsive Web Application capabilities.",
+    tags: ["React.js", "Tailwind CSS", "Node.js", "MongoDB", "Express.js"],
+    features: ["Menu Browsing", "Cart Management", "Responsive Design"],
+    githubUrl: "https://github.com/rahulchandasil/food_reel_app",
+    liveUrl: "https://client-food-order.vercel.app/",
+    icon: Utensils,
+  },
+  {
+    id: "saree-website",
+    title: "Saree E-Commerce Website",
+    description:
+      "A modern e-commerce storefront for browsing and purchasing traditional wear.",
+    tags: ["React.js", "Tailwind CSS"],
+    features: ["Product Catalog", "Responsive Layout"],
+    liveUrl: "https://saree-wbsite.vercel.app/",
+    icon: ShoppingBag,
+  },
+  {
+    id: "personal-portfolio",
+    title: "Personal Portfolio",
+    description:
+      "My developer portfolio built to showcase my projects, skills, and experience with a modern aesthetic.",
+    tags: ["React.js", "Tailwind CSS", "TypeScript", "Vite", "Framer Motion"],
+    features: ["Modern UI/UX", "Framer Motion Animations", "Responsive Design"],
+    githubUrl: "https://github.com/rahulchandasil/portfolio",
+    liveUrl: "https://portfolio-ten-mocha-jb189eln2j.vercel.app/",
+    icon: Code,
   },
 ];
