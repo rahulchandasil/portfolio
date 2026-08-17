@@ -1,5 +1,6 @@
 import { Suspense, lazy } from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { motion } from "framer-motion";
 import { MainLayout } from "@/layouts/MainLayout";
 
 // Route-level code splitting: each page ships its own chunk, keeping the
@@ -10,11 +11,24 @@ const Home = lazy(() => import("@/pages/Home").then((m) => ({ default: m.Home })
 function RouteFallback() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-bg">
-      <div
-        className="h-8 w-8 animate-spin rounded-full border-2 border-border border-t-primary"
-        role="status"
-        aria-label="Loading"
-      />
+      <motion.div 
+        className="flex items-center justify-center overflow-hidden"
+        initial={{ opacity: 0, scale: 0.9 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 0.5, ease: "easeOut" }}
+      >
+        <motion.span 
+          className="font-display text-4xl font-black text-primary tracking-tighter relative"
+        >
+          RS
+          <motion.div 
+            className="absolute inset-0 bg-gradient-to-r from-bg via-bg/80 to-transparent z-10"
+            initial={{ x: "0%" }}
+            animate={{ x: "100%" }}
+            transition={{ duration: 1, ease: "easeInOut", repeat: Infinity, repeatType: "mirror" }}
+          />
+        </motion.span>
+      </motion.div>
     </div>
   );
 }

@@ -80,6 +80,19 @@ export function HowIWorkSection() {
     // Timeline steps scroll reveal animation
     const steps = gsap.utils.toArray<HTMLElement>(".timeline-item");
     steps.forEach((step) => {
+      const card = step.querySelector('.glass-card');
+      const iconContainer = step.querySelector('.timeline-icon-container');
+      const bullet = step.querySelector('.timeline-bullet');
+
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: step,
+          start: "top 60%", // when step hits 60% of viewport
+          toggleActions: "play reverse play reverse",
+        }
+      });
+
+      // Initial reveal
       gsap.fromTo(
         step,
         { opacity: 0, y: 30 },
@@ -90,11 +103,17 @@ export function HowIWorkSection() {
           ease: "power2.out",
           scrollTrigger: {
             trigger: step,
-            start: "top 80%",
+            start: "top 85%",
             toggleActions: "play none none none"
           }
         }
       );
+
+      // Highlight step
+      tl.to(bullet, { scale: 1.5, backgroundColor: 'var(--color-primary)', duration: 0.3, ease: 'back.out(2)' })
+        .to(iconContainer, { scale: 1.1, backgroundColor: 'rgba(139,92,246,0.2)', duration: 0.3, ease: 'power2.out' }, "<")
+        .to(card, { borderColor: 'rgba(139,92,246,0.4)', boxShadow: '0 0 20px rgba(139,92,246,0.1)', duration: 0.3 }, "<");
+
     });
   }, { scope: containerRef });
 
@@ -132,7 +151,7 @@ export function HowIWorkSection() {
                   className="timeline-item relative flex flex-col sm:flex-row items-start sm:justify-between"
                 >
                   {/* Bullet Node */}
-                  <div className="absolute left-[-29px] sm:left-1/2 top-1.5 h-6 w-6 rounded-full border-2 border-primary bg-bg flex items-center justify-center -translate-x-1/2 z-10">
+                  <div className="timeline-bullet absolute left-[-29px] sm:left-1/2 top-1.5 h-6 w-6 rounded-full border-2 border-primary bg-bg flex items-center justify-center -translate-x-1/2 z-10 transition-colors">
                     <div className="h-2.5 w-2.5 rounded-full bg-primary" />
                   </div>
 
@@ -141,12 +160,12 @@ export function HowIWorkSection() {
 
                   {/* Step Card */}
                   <div
-                    className={`glass-card w-full sm:w-[45%] rounded-2xl p-6 ${
+                    className={`glass-card w-full sm:w-[45%] rounded-2xl p-6 transition-all duration-300 border border-white/5 ${
                       isEven ? "sm:order-2 sm:text-left" : "sm:order-1 sm:text-right"
                     }`}
                   >
                     <div className={`flex items-center gap-3 mb-3 ${isEven ? "justify-start" : "sm:justify-end justify-start"}`}>
-                      <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                      <div className="timeline-icon-container flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary transition-colors">
                         <Icon size={20} />
                       </div>
                     </div>

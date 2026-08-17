@@ -1,11 +1,18 @@
 import { useEffect, useState } from "react";
+import { motion, useMotionValue, useSpring } from "framer-motion";
 
 export function CustomCursor() {
-  const [position, setPosition] = useState({ x: 0, y: 0 });
-  const [ringPosition, setRingPosition] = useState({ x: 0, y: 0 });
   const [isHovered, setIsHovered] = useState(false);
+  const [isProjectHovered, setIsProjectHovered] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
   const [isTouchDevice, setIsTouchDevice] = useState(true);
+
+  const cursorX = useMotionValue(-100);
+  const cursorY = useMotionValue(-100);
+  
+  const springConfig = { damping: 25, stiffness: 300, mass: 0.5 };
+  const cursorXSpring = useSpring(cursorX, springConfig);
+  const cursorYSpring = useSpring(cursorY, springConfig);
 
   useEffect(() => {
     // Detect touch device
@@ -28,86 +35,117 @@ export function CustomCursor() {
     if (isTouchDevice) return;
 
     const handleMouseMove = (e: MouseEvent) => {
-      setPosition({ x: e.clientX, y: e.clientY });
-      setIsVisible(true);
+      cursorX.set(e.clientX);
+      cursorY.set(e.clientY);
+      if (!isVisible) setIsVisible(true);
     };
 
     const handleMouseLeave = () => {
       setIsVisible(false);
     };
 
-    const handleHoverStart = () => setIsHovered(true);
-    const handleHoverEnd = () => setIsHovered(false);
+    const handleHoverStart = (e: Event) => {
+      const target = e.currentTarget as HTMLElement;
+      if (target.classList.contains("project-card-cursor")) {
+        setIsProjectHovered(true);
+      } else {
+        setIsHovered(true);
+      }
+    };
+    
+    const handleHoverEnd = () => {
+      setIsHovered(false);
+      setIsProjectHovered(false);
+    };
 
     window.addEventListener("mousemove", handleMouseMove);
     document.body.addEventListener("mouseleave", handleMouseLeave);
 
     // Dynamic listeners for interactive items
-    const interactiveElements = document.querySelectorAll("a, button, [role='button'], .glass-card");
+    const interactiveElements = document.querySelectorAll("a, button, [role='button'], .glass-card, .project-card-cursor");
     interactiveElements.forEach((el) => {
       el.addEventListener("mouseenter", handleHoverStart);
       el.addEventListener("mouseleave", handleHoverEnd);
     });
 
+    // We need a mutation observer to catch dynamically added elements (like projects)
+    const observer = new MutationObserver((mutations) => {
+      mutations.forEach((mutation) => {
+        if (mutation.addedNodes.length) {
+          const newInteractiveElements = document.querySelectorAll("a, button, [role='button'], .glass-card, .project-card-cursor");
+          newInteractiveElements.forEach((el) => {
+            el.removeEventListener("mouseenter", handleHoverStart);
+            el.removeEventListener("mouseleave", handleHoverEnd);
+            el.addEventListener("mouseenter", handleHoverStart);
+            el.addEventListener("mouseleave", handleHoverEnd);
+          });
+        }
+      });
+    });
+    
+    observer.observe(document.body, { childList: true, subtree: true });
+
     return () => {
       window.removeEventListener("mousemove", handleMouseMove);
       document.body.removeEventListener("mouseleave", handleMouseLeave);
+      observer.disconnect();
       interactiveElements.forEach((el) => {
         el.removeEventListener("mouseenter", handleHoverStart);
         el.removeEventListener("mouseleave", handleHoverEnd);
       });
     };
-  }, [isTouchDevice]);
-
-  // Smooth ring follow effect
-  useEffect(() => {
-    if (isTouchDevice || !isVisible) return;
-
-    let frameId: number;
-    const followMouse = () => {
-      setRingPosition((prev) => {
-        const dx = position.x - prev.x;
-        const dy = position.y - prev.y;
-        // Adjust the multiplier to control speed/drag of the outer ring
-        return {
-          x: prev.x + dx * 0.15,
-          y: prev.y + dy * 0.15,
-        };
-      });
-      frameId = requestAnimationFrame(followMouse);
-    };
-    frameId = requestAnimationFrame(followMouse);
-
-    return () => cancelAnimationFrame(frameId);
-  }, [position, isTouchDevice, isVisible]);
+  }, [isTouchDevice, isVisible, cursorX, cursorY]);
 
   if (isTouchDevice || !isVisible) return null;
 
   return (
     <>
       {/* Inner Dot */}
-      <div
-        className="custom-cursor"
+      <motion.div
+        className="fixed top-0 left-0 w-2 h-2 rounded-full bg-primary pointer-events-none z-[100]"
         style={{
-          left: `${position.x}px`,
-          top: `${position.y}px`,
-          width: isHovered ? "12px" : "8px",
-          height: isHovered ? "12px" : "8px",
-          backgroundColor: isHovered ? "var(--color-secondary)" : "var(--color-primary)",
+          x: cursorX,
+          y: cursorY,
+          translateX: "-50%",
+          translateY: "-50%",
         }}
+        animate={{
+          scale: isProjectHovered ? 0 : isHovered ? 1.5 : 1,
+          opacity: isProjectHovered ? 0 : 1,
+        }}
+        transition={{ type: "tween", duration: 0.15 }}
       />
-      {/* Outer Ring */}
-      <div
-        className="custom-cursor-ring"
+      {/* Outer Ring / View State */}
+      <motion.div
+        className="fixed top-0 left-0 rounded-full pointer-events-none z-[99] flex items-center justify-center overflow-hidden"
         style={{
-          left: `${ringPosition.x}px`,
-          top: `${ringPosition.y}px`,
-          width: isHovered ? "56px" : "40px",
-          height: isHovered ? "56px" : "40px",
-          borderColor: isHovered ? "var(--color-secondary)" : "var(--color-primary)",
-          opacity: isHovered ? 0.8 : 0.4,
+          x: cursorXSpring,
+          y: cursorYSpring,
+          translateX: "-50%",
+          translateY: "-50%",
+          border: isProjectHovered ? 'none' : '1px solid',
+          borderColor: isHovered ? 'var(--color-secondary)' : 'var(--color-primary)',
+          backgroundColor: isProjectHovered ? 'var(--color-secondary)' : 'transparent',
+          color: 'white'
         }}
-      />
+        animate={{
+          width: isProjectHovered ? 80 : isHovered ? 56 : 40,
+          height: isProjectHovered ? 80 : isHovered ? 56 : 40,
+          opacity: isProjectHovered ? 0.9 : isHovered ? 0.8 : 0.4,
+        }}
+      >
+        <motion.span 
+          className="text-xs font-semibold tracking-widest uppercase"
+          initial={{ opacity: 0, scale: 0.5 }}
+          animate={{ 
+            opacity: isProjectHovered ? 1 : 0, 
+            scale: isProjectHovered ? 1 : 0.5 
+          }}
+          transition={{ duration: 0.2 }}
+        >
+          View
+        </motion.span>
+      </motion.div>
     </>
   );
 }

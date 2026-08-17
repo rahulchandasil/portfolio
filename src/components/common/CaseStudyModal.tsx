@@ -70,28 +70,36 @@ export function CaseStudyModal({ project, isOpen, onClose }: CaseStudyModalProps
             {/* Scrollable Content */}
             <div className="flex-1 overflow-y-auto p-6 sm:p-8 space-y-8">
               {caseStudy ? (
-                <>
+                <motion.div 
+                  initial="hidden" 
+                  animate="visible" 
+                  variants={{
+                    hidden: { opacity: 0 },
+                    visible: { opacity: 1, transition: { staggerChildren: 0.1, delayChildren: 0.2 } }
+                  }}
+                  className="space-y-8"
+                >
                   {/* Problem & Solution Grid */}
                   <div className="grid gap-6 md:grid-cols-2">
-                    <div className="rounded-2xl border border-red-500/10 bg-red-500/[0.02] p-5">
+                    <motion.div variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0, transition: { duration: 0.5 } } }} className="rounded-2xl border border-red-500/10 bg-red-500/[0.02] p-5">
                       <div className="flex items-center gap-2 text-red-400 font-semibold mb-3">
                         <ShieldCheck size={18} />
                         <span>The Problem</span>
                       </div>
                       <p className="text-sm leading-relaxed text-text-muted">{caseStudy.problem}</p>
-                    </div>
+                    </motion.div>
 
-                    <div className="rounded-2xl border border-emerald-500/10 bg-emerald-500/[0.02] p-5">
+                    <motion.div variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0, transition: { duration: 0.5 } } }} className="rounded-2xl border border-emerald-500/10 bg-emerald-500/[0.02] p-5">
                       <div className="flex items-center gap-2 text-emerald-400 font-semibold mb-3">
                         <CheckCircle2 size={18} />
                         <span>The Solution</span>
                       </div>
                       <p className="text-sm leading-relaxed text-text-muted">{caseStudy.solution}</p>
-                    </div>
+                    </motion.div>
                   </div>
 
                   {/* Architecture & Tech Stack */}
-                  <div className="space-y-4">
+                  <motion.div variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0, transition: { duration: 0.5 } } }} className="space-y-4">
                     <h4 className="flex items-center gap-2 font-display text-lg font-bold text-text">
                       <Database size={18} className="text-primary" />
                       Architecture & Stack
@@ -107,19 +115,19 @@ export function CaseStudyModal({ project, isOpen, onClose }: CaseStudyModalProps
                         </li>
                       ))}
                     </ul>
-                  </div>
+                  </motion.div>
 
                   {/* Challenges & Technical Decisions */}
-                  <div className="rounded-2xl border border-amber-500/10 bg-amber-500/[0.02] p-5">
+                  <motion.div variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0, transition: { duration: 0.5 } } }} className="rounded-2xl border border-amber-500/10 bg-amber-500/[0.02] p-5">
                     <div className="flex items-center gap-2 text-amber-400 font-semibold mb-3">
                       <Layers size={18} />
                       <span>Challenges & Key Decisions</span>
                     </div>
                     <p className="text-sm leading-relaxed text-text-muted">{caseStudy.challenges}</p>
-                  </div>
+                  </motion.div>
 
                   {/* Development Implementation */}
-                  <div className="space-y-4">
+                  <motion.div variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0, transition: { duration: 0.5 } } }} className="space-y-4">
                     <h4 className="font-display text-lg font-bold text-text">Key Implementations</h4>
                     <ol className="space-y-3">
                       {caseStudy.implementation.map((item, idx) => (
@@ -129,10 +137,10 @@ export function CaseStudyModal({ project, isOpen, onClose }: CaseStudyModalProps
                         </li>
                       ))}
                     </ol>
-                  </div>
+                  </motion.div>
 
                   {/* Results & Lessons */}
-                  <div className="grid gap-6 md:grid-cols-2 border-t border-white/10 pt-6">
+                  <motion.div variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0, transition: { duration: 0.5 } } }} className="grid gap-6 md:grid-cols-2 border-t border-white/10 pt-6">
                     <div>
                       <h4 className="font-display text-base font-bold text-text mb-2">The Result</h4>
                       <p className="text-sm leading-relaxed text-text-muted">{caseStudy.result}</p>
@@ -141,8 +149,8 @@ export function CaseStudyModal({ project, isOpen, onClose }: CaseStudyModalProps
                       <h4 className="font-display text-base font-bold text-text mb-2">Lessons Learned</h4>
                       <p className="text-sm leading-relaxed text-text-muted">{caseStudy.lessonsLearned}</p>
                     </div>
-                  </div>
-                </>
+                  </motion.div>
+                </motion.div>
               ) : (
                 <div className="space-y-6">
                   {/* Default fallback for standard projects */}

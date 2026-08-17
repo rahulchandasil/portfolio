@@ -3,6 +3,7 @@ import type { FormEvent } from "react";
 import { motion } from "framer-motion";
 import { Send } from "lucide-react";
 import { Button } from "@/components/ui/Button";
+import { MagneticButton } from "@/components/common/MagneticButton";
 import { SITE } from "@/data/site";
 
 interface FormState {
@@ -95,9 +96,11 @@ export function ContactForm() {
         />
       </div>
 
-      <Button type="submit" variant="primary" size="lg" icon={<Send size={16} />} className="w-full">
-        Send Message
-      </Button>
+      <MagneticButton strength={20}>
+        <Button type="submit" variant="primary" size="lg" icon={<Send size={16} />} className="w-full">
+          Send Message
+        </Button>
+      </MagneticButton>
     </motion.form>
   );
 }

@@ -2,6 +2,7 @@ import { useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import { motion } from "framer-motion";
 import { SectionHeading } from "@/components/common/SectionHeading";
 import { SKILL_CATEGORIES } from "@/data/skills";
 
@@ -53,17 +54,27 @@ export function SkillsSection() {
                 {category.skills.map((skill) => {
                   const Icon = skill.icon;
                   return (
-                    <div
+                    <motion.div
                       key={skill.name}
-                      className="group flex items-center gap-2 rounded-xl border border-white/5 bg-white/[0.02] p-3 text-xs text-text-muted hover:text-text hover:border-primary/30 hover:bg-primary/5 transition-all duration-200 cursor-default hover:scale-[1.03] select-none"
+                      whileHover={{ scale: 1.05, y: -2 }}
+                      transition={{ type: "spring", stiffness: 400, damping: 25 }}
+                      className="group relative flex items-center gap-2 rounded-xl border border-white/5 bg-white/[0.02] p-3 text-xs text-text-muted hover:text-text hover:border-primary/40 hover:shadow-[0_0_15px_rgba(139,92,246,0.15)] transition-colors duration-300 cursor-default select-none overflow-hidden"
                     >
-                      <Icon 
-                        size={16} 
-                        className="text-primary group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-transform duration-200 shrink-0" 
-                        aria-hidden 
-                      />
-                      <span className="font-medium truncate">{skill.name}</span>
-                    </div>
+                      {/* Hover glow background effect */}
+                      <div className="absolute inset-0 bg-gradient-to-r from-primary/0 via-primary/5 to-primary/0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 translate-x-[-100%] group-hover:translate-x-[100%] ease-in-out" />
+                      
+                      <motion.div
+                        whileHover={{ x: 2, y: -2, rotate: -5 }}
+                        transition={{ type: "spring", stiffness: 300 }}
+                      >
+                        <Icon 
+                          size={16} 
+                          className="text-primary relative z-10" 
+                          aria-hidden 
+                        />
+                      </motion.div>
+                      <span className="font-medium truncate relative z-10">{skill.name}</span>
+                    </motion.div>
                   );
                 })}
               </div>

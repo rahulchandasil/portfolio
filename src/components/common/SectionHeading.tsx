@@ -1,4 +1,5 @@
 import { FadeIn } from "@/components/common/FadeIn";
+import { TextMaskReveal } from "@/components/common/TextMaskReveal";
 import { cn } from "@/lib/utils";
 
 interface SectionHeadingProps {
@@ -23,10 +24,12 @@ export function SectionHeading({
     <div className={cn(align === "center" && "text-center", className)}>
       <FadeIn>
         <span className="eyebrow">{eyebrow}</span>
-        <h2 className="mt-3 text-3xl font-semibold text-text sm:text-4xl">
-          {title}
-        </h2>
       </FadeIn>
+      <TextMaskReveal 
+        text={title}
+        className="mt-3 text-3xl font-semibold text-text sm:text-4xl block"
+        delay={0.1}
+      />
     </div>
   );
 }

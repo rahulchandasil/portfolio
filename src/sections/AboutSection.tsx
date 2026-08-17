@@ -16,12 +16,13 @@ export function AboutSection() {
     if (prefersReducedMotion) return;
 
     gsap.fromTo(
-      ".about-text-content",
+      gsap.utils.toArray('.about-text-element'),
       { opacity: 0, y: 30 },
       {
         opacity: 1,
         y: 0,
         duration: 0.8,
+        stagger: 0.1,
         ease: "power2.out",
         scrollTrigger: {
           trigger: ".about-text-content",
@@ -33,16 +34,16 @@ export function AboutSection() {
 
     gsap.fromTo(
       ".about-terminal-window",
-      { opacity: 0, x: 30, scale: 0.98 },
+      { opacity: 0, x: 40, scale: 0.95 },
       {
         opacity: 1,
         x: 0,
         scale: 1,
-        duration: 0.8,
-        ease: "power2.out",
+        duration: 1,
+        ease: "power3.out",
         scrollTrigger: {
           trigger: ".about-terminal-window",
-          start: "top 80%",
+          start: "top 85%",
           toggleActions: "play none none none"
         }
       }
@@ -60,21 +61,21 @@ export function AboutSection() {
           <div className="about-text-content lg:col-span-3 space-y-6">
             <div className="space-y-5">
               {ABOUT_PARAGRAPHS.map((paragraph, i) => (
-                <p key={i} className="text-base leading-relaxed text-text-muted sm:text-lg">
+                <p key={i} className="about-text-element text-base leading-relaxed text-text-muted sm:text-lg">
                   {paragraph}
                 </p>
               ))}
             </div>
 
             {/* Development Philosophy & Career Direction */}
-            <div className="border-t border-white/10 pt-6 mt-6">
+            <div className="about-text-element border-t border-white/10 pt-6 mt-6">
               <h3 className="font-display text-base font-bold text-text mb-2">My Philosophy & Direction</h3>
               <p className="text-sm text-text-muted leading-relaxed">
                 I believe in writing highly maintainable, performance-oriented TypeScript code, separating concerns cleanly between routes, database queries, and frontend states. My goal is to work on collaborative teams delivering production-grade full-stack systems that blend modern UX patterns with secure, resilient backends.
               </p>
             </div>
 
-            <div className="mt-8">
+            <div className="about-text-element mt-8">
               <h3 className="eyebrow mb-4">quick facts</h3>
               <ul className="grid gap-3 sm:grid-cols-2">
                 {QUICK_FACTS.map((focus) => {

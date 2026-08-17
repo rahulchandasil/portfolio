@@ -8,6 +8,7 @@ import { useActiveSection } from "@/hooks/useActiveSection";
 import { useLockBodyScroll } from "@/hooks/useLockBodyScroll";
 import { scrollToSection } from "@/utils/scroll";
 import { cn } from "@/lib/utils";
+import { MagneticButton } from "@/components/common/MagneticButton";
 
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -96,14 +97,16 @@ export function Navbar() {
 
         {/* Hire Me CTA - Desktop */}
         <div className="hidden lg:block">
-          <Button
-            variant="primary"
-            size="md"
-            icon={<MessageSquare size={16} />}
-            onClick={() => handleNavClick("contact")}
-          >
-            Hire Me
-          </Button>
+          <MagneticButton>
+            <Button
+              variant="primary"
+              size="md"
+              icon={<MessageSquare size={16} />}
+              onClick={() => handleNavClick("contact")}
+            >
+              Hire Me
+            </Button>
+          </MagneticButton>
         </div>
 
         {/* Mobile Menu Toggle */}
