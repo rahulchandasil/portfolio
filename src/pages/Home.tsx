@@ -1,7 +1,10 @@
 import { HeroSection } from "@/sections/HeroSection";
 import { AboutSection } from "@/sections/AboutSection";
 import { SkillsSection } from "@/sections/SkillsSection";
+import { ServicesSection } from "@/sections/ServicesSection";
 import { ProjectsSection } from "@/sections/ProjectsSection";
+import { WhyWorkWithMeSection } from "@/sections/WhyWorkWithMeSection";
+import { HowIWorkSection } from "@/sections/HowIWorkSection";
 import { ExperienceSection } from "@/sections/ExperienceSection";
 import { ContactSection } from "@/sections/ContactSection";
 import { GithubSection } from "@/sections/GithubSection";
@@ -18,7 +21,10 @@ export function Home() {
       <AboutSection />
       <SkillsSection />
       <RecruiterHighlightsSection />
+      <ServicesSection />
       <ProjectsSection />
+      <WhyWorkWithMeSection />
+      <HowIWorkSection />
       <GithubSection />
       <ExperienceSection />
       <ContactSection />

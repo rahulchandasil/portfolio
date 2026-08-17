@@ -84,9 +84,17 @@ export const PROJECTS: Project[] = [
     id: "saree-website",
     title: "Saree E-Commerce Website",
     description:
-      "A modern e-commerce storefront for browsing and purchasing traditional wear.",
-    tags: ["React.js", "Tailwind CSS"],
-    features: ["Product Catalog", "Responsive Layout"],
+      "A modern and premium showcase storefront for traditional Banarasi saree collections.",
+    tags: ["React.js", "Tailwind CSS", "Vite", "AOS", "React Scroll", "React Icons"],
+    features: [
+      "Saree collection showcase",
+      "Product gallery",
+      "Smooth section navigation",
+      "Scroll-based animations",
+      "Customer testimonials",
+      "Contact map integration"
+    ],
+    githubUrl: "https://github.com/rahulchandasil/saree_wbsite",
     liveUrl: "https://saree-wbsite.vercel.app/",
     icon: ShoppingBag,
   },

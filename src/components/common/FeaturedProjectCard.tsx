@@ -6,9 +6,10 @@ import type { Project } from "@/types";
 interface FeaturedProjectCardProps {
   project: Project;
   delay?: number;
+  onOpenCaseStudy: (project: Project) => void;
 }
 
-export function FeaturedProjectCard({ project, delay = 0 }: FeaturedProjectCardProps) {
+export function FeaturedProjectCard({ project, delay = 0, onOpenCaseStudy }: FeaturedProjectCardProps) {
   if (!project) return null;
 
   return (
@@ -87,6 +88,14 @@ export function FeaturedProjectCard({ project, delay = 0 }: FeaturedProjectCardP
         )}
 
         <div className="mt-8 flex flex-wrap items-center gap-4 border-t border-white/10 pt-6">
+          <button
+            type="button"
+            onClick={() => onOpenCaseStudy(project)}
+            className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-medium text-white transition-all hover:bg-primary/90 hover:shadow-[0_0_20px_-5px_rgba(139,92,246,0.6)] cursor-pointer"
+          >
+            View Case Study
+          </button>
+
           {project.frontendUrl && (
             <a
               href={project.frontendUrl}
@@ -125,7 +134,7 @@ export function FeaturedProjectCard({ project, delay = 0 }: FeaturedProjectCardP
               href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-medium text-white transition-all hover:bg-primary/90 hover:shadow-[0_0_20px_-5px_rgba(139,92,246,0.6)]"
+              className="inline-flex items-center gap-2 rounded-lg bg-white/[0.05] border border-white/10 px-4 py-2 text-sm font-medium text-text-muted hover:text-text hover:bg-white/[0.1]"
             >
               <ExternalLink size={18} />
               Live Demo

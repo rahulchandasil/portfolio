@@ -1,4 +1,6 @@
-import { motion } from "framer-motion";
+import { useRef } from "react";
+import gsap from "gsap";
+import { useGSAP } from "@gsap/react";
 import { ArrowRight, FileDown, ChevronDown, MessageSquare } from "lucide-react";
 import { FloatingBlobs } from "@/components/common/FloatingBlobs";
 import { Button } from "@/components/ui/Button";
@@ -7,115 +9,86 @@ import { SITE } from "@/data/site";
 import { SOCIAL_LINKS } from "@/data/socials";
 import { scrollToSection } from "@/utils/scroll";
 
-const containerVariants = {
-  hidden: {},
-  visible: {
-    transition: { staggerChildren: 0.12, delayChildren: 0.15 },
-  },
-};
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1] as const },
-  },
-};
-
 export function HeroSection() {
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useGSAP(() => {
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReducedMotion) return;
+
+    const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+
+    tl.fromTo(".hero-bg-glow", { opacity: 0 }, { opacity: 1, duration: 1.2 })
+      .fromTo(".hero-badge", { opacity: 0, y: -15 }, { opacity: 1, y: 0, duration: 0.5 }, "-=0.8")
+      .fromTo(".hero-name", { opacity: 0, y: 15 }, { opacity: 1, y: 0, duration: 0.5 }, "-=0.4")
+      .fromTo(".hero-title", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.6 }, "-=0.4")
+      .fromTo(".hero-desc", { opacity: 0, y: 15 }, { opacity: 1, y: 0, duration: 0.5 }, "-=0.4")
+      .fromTo(".hero-ctas", { opacity: 0, y: 15 }, { opacity: 1, y: 0, duration: 0.5 }, "-=0.4")
+      .fromTo(".hero-socials", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.4 }, "-=0.3")
+      .fromTo(".hero-visual", { opacity: 0, x: 25, scale: 0.98 }, { opacity: 1, x: 0, scale: 1, duration: 0.8 }, "-=0.6");
+  }, { scope: containerRef });
+
   return (
     <section
       id="home"
+      ref={containerRef}
       className="relative flex min-h-screen items-center overflow-hidden pt-28 pb-20 sm:pt-32 sm:pb-24"
     >
       <FloatingBlobs />
+      
+      {/* Background patterns */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 -z-10 opacity-[0.15]"
+        className="hero-bg-glow pointer-events-none absolute inset-0 -z-10 opacity-[0.12]"
         style={{
           backgroundImage:
-            "radial-gradient(circle, rgba(248,250,252,0.5) 1px, transparent 1px)",
-          backgroundSize: "28px 28px",
+            "radial-gradient(circle, rgba(248,250,252,0.4) 1px, transparent 1px)",
+          backgroundSize: "32px 32px",
         }}
       />
-      <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle_at_top_left,_rgba(59,130,246,0.16),transparent_30%),radial-gradient(circle_at_bottom_right,_rgba(139,92,246,0.15),transparent_34%)]" />
-      <div className="pointer-events-none absolute inset-0 -z-10">
-        {[
-          { left: "9%", top: "12%", delay: 0 },
-          { left: "22%", top: "74%", delay: 0.8 },
-          { left: "76%", top: "18%", delay: 0.6 },
-          { left: "83%", top: "69%", delay: 1.4 },
-          { left: "45%", top: "18%", delay: 1.2 },
-        ].map((item, index) => (
-          <motion.span
-            key={`${item.left}-${item.top}`}
-            className="absolute h-1.5 w-1.5 rounded-full bg-cyan-300/80 shadow-[0_0_16px_rgba(34,211,238,0.8)]"
-            style={{ left: item.left, top: item.top }}
-            animate={{ opacity: [0.2, 1, 0.2], scale: [1, 1.8, 1] }}
-            transition={{ duration: 3 + index * 0.5, repeat: Infinity, delay: item.delay }}
-          />
-        ))}
-      </div>
+      <div className="hero-bg-glow pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle_at_top_left,_rgba(59,130,246,0.12),transparent_30%),radial-gradient(circle_at_bottom_right,_rgba(139,92,246,0.12),transparent_34%)]" />
 
       <div className="section-container">
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          animate="visible"
-          className="mx-auto max-w-4xl"
-        >
-          <motion.div variants={itemVariants} className="text-center flex flex-col items-center">
+        <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
+          
+          {/* Left Column: Text Content */}
+          <div className="text-left flex flex-col items-start lg:col-span-7">
             {/* 1. Status Badge */}
-            <motion.div
-              variants={itemVariants}
-              className="premium-ring inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-4 py-1.5 backdrop-blur-xl mb-8"
-            >
+            <div className="hero-badge premium-ring inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-4 py-1.5 backdrop-blur-xl mb-6">
               <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
-              <span className="font-mono text-[0.8rem] text-emerald-300 font-medium tracking-wide">
-                Available for Full-Time & Freelance Opportunities
+              <span className="font-mono text-[0.75rem] text-emerald-300 font-semibold tracking-wide uppercase">
+                Available for Full-Time & Freelance
               </span>
-            </motion.div>
+            </div>
 
             {/* Name */}
-            <motion.div
-              variants={itemVariants}
-              className="mb-4 text-xl sm:text-2xl font-medium text-text-muted font-display"
-            >
-              Hi, I&apos;m {SITE.name}
-            </motion.div>
+            <div className="hero-name mb-3 text-lg sm:text-xl font-medium text-text-muted font-display">
+              Hi, I&apos;m <span className="text-text font-bold">{SITE.name}</span>
+            </div>
 
-            {/* 2. Large Headline & Secondary Positioning */}
-            <motion.h1
-              variants={itemVariants}
-              className="text-5xl font-black leading-[1.1] tracking-[-0.04em] text-text sm:text-6xl md:text-7xl mb-6"
-            >
-              <span className="block mb-2">Full Stack Developer</span>
-              <span className="text-gradient text-3xl sm:text-4xl md:text-5xl tracking-tight">
-                MERN &bull; Next.js &bull; Node.js
-              </span>
-            </motion.h1>
+            {/* 2. Headline & Stack positioning */}
+            <h1 className="hero-title text-4xl font-black leading-[1.1] tracking-[-0.03em] text-text sm:text-5xl md:text-6xl mb-6">
+              Full Stack MERN Developer Building Fast, Secure & Scalable Web Apps
+            </h1>
+
+            <div className="hero-title font-display text-lg sm:text-xl font-semibold tracking-tight text-primary mb-6">
+              MERN Stack &bull; Next.js &bull; Node.js
+            </div>
 
             {/* 3. Professional Description */}
-            <motion.p
-              variants={itemVariants}
-              className="mx-auto mt-4 max-w-2xl text-balance text-base leading-relaxed text-text-muted sm:text-lg"
-            >
+            <p className="hero-desc text-base leading-relaxed text-text-muted sm:text-lg max-w-xl">
               MCA graduate and Full Stack Developer focused on building modern web applications, REST APIs, e-commerce platforms, and AI-powered solutions.
-            </motion.p>
+            </p>
 
             {/* 4, 5, 6. CTAs */}
-            <motion.div
-              variants={itemVariants}
-              className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row w-full sm:w-auto"
-            >
+            <div className="hero-ctas mt-8 flex flex-col items-center justify-start gap-4 sm:flex-row w-full sm:w-auto">
               <Button
                 variant="primary"
                 size="lg"
                 icon={<ArrowRight size={18} />}
                 iconPosition="right"
                 onClick={() => scrollToSection("projects")}
-                className="w-full sm:w-auto min-w-[200px]"
+                className="w-full sm:w-auto min-w-[180px]"
               >
                 View My Projects
               </Button>
@@ -124,56 +97,83 @@ export function HeroSection() {
                 size="lg"
                 icon={<MessageSquare size={18} />}
                 onClick={() => scrollToSection("contact")}
-                className="w-full sm:w-auto min-w-[200px]"
+                className="w-full sm:w-auto min-w-[180px]"
               >
                 Let&apos;s Work Together
               </Button>
-            </motion.div>
-
-            <motion.div variants={itemVariants} className="mt-6">
-               <Button
+              <Button
                 as="a"
                 href={SITE.resumeUrl}
                 download
                 variant="ghost"
                 size="md"
                 icon={<FileDown size={16} />}
-                className="text-text-muted hover:text-text"
+                className="text-text-muted hover:text-text w-full sm:w-auto py-2.5 justify-center"
               >
-                Download Resume
+                Resume
               </Button>
-            </motion.div>
+            </div>
 
-            {/* 7. GitHub & LinkedIn Links */}
-            <motion.div
-              variants={itemVariants}
-              className="mt-12 flex flex-wrap items-center justify-center gap-4"
-            >
-              {SOCIAL_LINKS.filter(link => ["GitHub", "LinkedIn"].includes(link.label)).map((link) => (
+            {/* 7. Social Links */}
+            <div className="hero-socials mt-10 flex items-center gap-4">
+              {SOCIAL_LINKS.filter((link) => ["GitHub", "LinkedIn"].includes(link.label)).map((link) => (
                 <IconButton key={link.label} link={link} />
               ))}
-            </motion.div>
-          </motion.div>
-        </motion.div>
+            </div>
+          </div>
+
+          {/* Right Column: IDE Code Window Visual Element */}
+          <div className="hero-visual lg:col-span-5 flex justify-center w-full">
+            <div className="glass-card w-full max-w-md rounded-2xl border border-white/10 bg-bg-elevated/70 shadow-2xl p-5 font-mono text-xs select-none">
+              {/* editor header */}
+              <div className="flex items-center justify-between pb-3.5 border-b border-white/5 mb-4 text-text-dim text-[10px]">
+                <div className="flex items-center gap-1.5">
+                  <span className="h-2.5 w-2.5 rounded-full bg-[#FF5F56]/80" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-[#FFBD2E]/80" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-[#27C93F]/80" />
+                  <span className="ml-2 font-mono text-text-muted">server.ts</span>
+                </div>
+                <span className="text-primary font-semibold">TypeScript</span>
+              </div>
+              {/* code body */}
+              <pre className="text-left text-[11px] leading-relaxed overflow-x-auto text-text-muted space-y-1 scrollbar-none">
+                <code>
+                  <span className="text-purple-400">import</span> express <span className="text-purple-400">from</span> <span className="text-emerald-400">&quot;express&quot;</span>;<br />
+                  <span className="text-purple-400">import</span> &#123; openRouter &#125; <span className="text-purple-400">from</span> <span className="text-emerald-400">&quot;@/lib/ai&quot;</span>;<br />
+                  <br />
+                  <span className="text-purple-400">const</span> app = <span className="text-blue-400">express</span>();<br />
+                  <br />
+                  <span className="text-text-dim">// AI Shopping Assistant Endpoint</span><br />
+                  app.<span className="text-blue-400">post</span>(<span className="text-emerald-400">&quot;/api/chat&quot;</span>, <span className="text-purple-400">async</span> (req, res) =&gt; &#123;<br />
+                  &nbsp;&nbsp;<span className="text-purple-400">const</span> &#123; query, cartItems &#125; = req.body;<br />
+                  &nbsp;&nbsp;<span className="text-purple-400">const</span> suggestion = <span className="text-purple-400">await</span> openRouter.<span className="text-blue-400">suggest</span>(&#123;<br />
+                  &nbsp;&nbsp;&nbsp;&nbsp;prompt: query,<br />
+                  &nbsp;&nbsp;&nbsp;&nbsp;context: cartItems<br />
+                  &nbsp;&nbsp;&#125;);<br />
+                  &nbsp;&nbsp;res.<span className="text-blue-400">json</span>(&#123; suggestion &#125;);<br />
+                  &#125;);<br />
+                  <br />
+                  app.<span className="text-blue-400">listen</span>(<span className="text-amber-400">3000</span>, () =&gt; <span className="text-blue-400">console</span>.<span className="text-blue-400">log</span>(<span className="text-emerald-400">&quot;Server live!&quot;</span>));
+                </code>
+              </pre>
+            </div>
+          </div>
+
+        </div>
       </div>
 
-      <motion.button
+      <button
         type="button"
         onClick={() => scrollToSection("about")}
         aria-label="Scroll to About section"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.1, duration: 0.6 }}
         className="absolute bottom-8 left-1/2 -translate-x-1/2 text-text-dim hover:text-text-muted transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-4 rounded-full"
       >
-        <motion.div
-          animate={{ y: [0, 6, 0] }}
-          transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
-        >
+        <div className="animate-bounce">
           <ChevronDown size={22} />
-        </motion.div>
-      </motion.button>
+        </div>
+      </button>
     </section>
   );
 }
+
 

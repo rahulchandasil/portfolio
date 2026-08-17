@@ -11,7 +11,7 @@ export function ExperienceSection() {
   return (
     <section id="experience" className="relative py-24 sm:py-32">
       <div className="section-container">
-        <SectionHeading eyebrow="04. journey" title="Education & Certifications" />
+        <SectionHeading eyebrow="07. journey" title="Education & Certifications" />
 
         <div className="mx-auto mt-14 max-w-2xl">
           {EXPERIENCE_ITEMS.map((item, i) => (

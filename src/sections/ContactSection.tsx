@@ -21,13 +21,13 @@ export function ContactSection() {
     <section id="contact" className="relative py-24 sm:py-32">
       <div className="section-container">
         <SectionHeading
-          eyebrow="05. contact"
-          title="Let's Build Something"
+          eyebrow="08. contact"
+          title="Have a Project in Mind?"
           align="center"
         />
         <FadeIn delay={0.1} className="mx-auto mt-4 max-w-lg text-center">
           <p className="text-text-muted">
-            Open to Backend and Full Stack opportunities. Reach out and I&apos;ll
+            Let&apos;s build something fast, modern and scalable. Reach out and I&apos;ll
             get back to you as soon as possible.
           </p>
         </FadeIn>

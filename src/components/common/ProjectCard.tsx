@@ -6,6 +6,7 @@ import type { Project } from "@/types";
 interface ProjectCardProps {
   project: Project;
   delay?: number;
+  onOpenCaseStudy: (project: Project) => void;
 }
 
 /** Strips the protocol from a URL for display in the mock address bar. */
@@ -17,7 +18,7 @@ function displayUrl(url: string): string {
  * Project card: a browser-chrome mockup with a polished preview panel that
  * illustrates the project visually without depending on multiple external assets.
  */
-export function ProjectCard({ project, delay = 0 }: ProjectCardProps) {
+export function ProjectCard({ project, delay = 0, onOpenCaseStudy }: ProjectCardProps) {
   const Icon = project.icon;
   const previewItems = project.features?.slice(0, 3) ?? ["Core Flow", "Modern UI", "Secure Auth"];
 
@@ -106,7 +107,14 @@ export function ProjectCard({ project, delay = 0 }: ProjectCardProps) {
           ))}
         </ul>
 
-        <div className="mt-6 flex items-center gap-4 border-t border-white/10 pt-5">
+        <div className="mt-6 flex flex-wrap items-center gap-4 border-t border-white/10 pt-5">
+          <button
+            type="button"
+            onClick={() => onOpenCaseStudy(project)}
+            className="inline-flex items-center gap-1.5 rounded text-sm text-primary transition-colors duration-200 hover:text-primary/80 cursor-pointer font-bold"
+          >
+            Case Study
+          </button>
           {project.githubUrl && (
             <a
               href={project.githubUrl}
