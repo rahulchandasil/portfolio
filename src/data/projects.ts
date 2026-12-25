@@ -12,6 +12,7 @@ import {
   Trees,
   Landmark,
   Gem,
+  Flame,
 } from "lucide-react";
 import type { Project } from "@/types";
 import nextcart from "../assets/images/nextcart.png";
@@ -26,6 +27,7 @@ import kamalaSilksImg from "../assets/images/kamala-silks.jpg";
 import brickshaImg from "../assets/images/bricksha-interiors.jpg";
 import mbGabhawalaImg from "../assets/images/mb-gabhawala.jpg";
 import premiereEnterpriseImg from "../assets/images/premiere-enterprise.jpg";
+import gharKaMomoImg from "../assets/images/ghar-ka-momo.jpg";
 
 export const PROJECTS: Project[] = [
   {
@@ -232,6 +234,21 @@ export const PROJECTS: Project[] = [
     ],
     liveUrl: "https://premierer-enterprise-website.vercel.app/",
     icon: Gem,
+  },
+  {
+    id: "ghar-ka-momo",
+    title: "Ghar Ka Momo",
+    description:
+      "Interactive 3D restaurant website for Ghar Ka Momo (Taltala, Kolkata) featuring a custom 3D bamboo steamer scene with scroll/chapter reveals (Steamer, Lid Reveal, Chutney), ambient audio toggle, menu showcase, and direct ordering CTAs.",
+    image: gharKaMomoImg,
+    tags: ["React.js", "Three.js", "Tailwind CSS", "Framer Motion", "Vite", "SEO"],
+    features: [
+      "Interactive 3D bamboo momo steamer with 3 chapter states",
+      "Ambient music toggle, full menu, story & location sections",
+      "Instant WhatsApp ordering & direct call actions on Vercel",
+    ],
+    liveUrl: "https://ghar-ka-momo.vercel.app/",
+    icon: Flame,
   },
   {
     id: "kutumb-health",
