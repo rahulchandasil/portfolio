@@ -43,9 +43,9 @@ type ButtonProps = ButtonAsButton | ButtonAsAnchor;
 
 const VARIANT_STYLES: Record<Variant, string> = {
   primary:
-    "text-text bg-gradient-to-r from-primary to-secondary shadow-[0_0_0_1px_rgba(248,250,252,0.06)] hover:shadow-glow",
+    "text-[#060607] font-semibold bg-gradient-to-r from-[#e6c98e] via-[#d4af6a] to-[#c69d52] shadow-[0_12px_30px_-10px_rgba(212,175,106,0.45)] hover:brightness-110",
   outline:
-    "text-text bg-transparent border border-border hover:border-primary/60 hover:bg-primary/5",
+    "text-text bg-white/[0.02] border border-white/15 backdrop-blur-xl hover:border-primary/55 hover:bg-primary/8",
   ghost: "text-text-muted hover:text-text hover:bg-white/5",
 };
 

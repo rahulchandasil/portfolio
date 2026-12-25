@@ -1,4 +1,5 @@
 import { HeroSection } from "@/sections/HeroSection";
+import { TechRibbon3DSection } from "@/sections/TechRibbon3DSection";
 import { AboutSection } from "@/sections/AboutSection";
 import { SkillsSection } from "@/sections/SkillsSection";
 import { ServicesSection } from "@/sections/ServicesSection";
@@ -18,6 +19,7 @@ export function Home() {
   return (
     <>
       <HeroSection />
+      <TechRibbon3DSection />
       <AboutSection />
       <SkillsSection />
       <RecruiterHighlightsSection />

@@ -1,17 +1,24 @@
-import { Server, Hexagon, Network, BrainCircuit, Target, BadgeCheck } from "lucide-react";
+import {
+  Server,
+  BadgeCheck,
+  BrainCircuit,
+  Globe,
+  ShieldCheck,
+  Database,
+} from "lucide-react";
 import type { FocusArea } from "@/types";
 
 export const ABOUT_PARAGRAPHS: string[] = [
-  "I am an MCA graduate passionate about backend engineering, secure API design, and modern full-stack product delivery.",
-  "My focus is on building scalable Node.js, Express.js, MongoDB, and React.js applications that are production-ready, reliable, and business-friendly.",
-  "I enjoy translating real-world problems into elegant software systems with strong authentication, clean architecture, and measurable performance.",
+  "I am a backend-focused MCA graduate (2026, CGPA 7.54/10) based in Kolkata who builds secure, database-driven Node.js and Express.js services in JavaScript, TypeScript, and Python.",
+  "Currently working as a Web Developer at Digital Exposure Online Service, where I have designed, built, and deployed 25 live business websites on Vercel alongside full-stack migrations and on-page/off-page SEO.",
+  "My core expertise spans REST API design, JWT and Google OAuth authentication, MongoDB and PostgreSQL (pgvector) schema design, asynchronous Celery/Redis pipelines, payment gateways, and agentic AI assistants built on LLM tool calling.",
 ];
 
 export const QUICK_FACTS: FocusArea[] = [
-  { label: "MCA Graduate", icon: BadgeCheck },
-  { label: "Backend Focused", icon: Server },
-  { label: "MERN Stack Developer", icon: Hexagon },
-  { label: "REST API Developer", icon: Network },
-  { label: "AI Web Applications", icon: BrainCircuit },
-  { label: "Problem Solver", icon: Target },
+  { label: "MCA Graduate (2026 • 7.54/10)", icon: BadgeCheck },
+  { label: "25 Live Sites Deployed", icon: Globe },
+  { label: "Node.js & FastAPI Backends", icon: Server },
+  { label: "MongoDB, PostgreSQL & Redis", icon: Database },
+  { label: "JWT, OAuth & RBAC Security", icon: ShieldCheck },
+  { label: "Agentic AI & Tool Calling", icon: BrainCircuit },
 ];

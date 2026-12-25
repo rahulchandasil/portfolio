@@ -7,12 +7,13 @@ import { SectionHeading } from "@/components/common/SectionHeading";
 import { ProjectCard } from "@/components/common/ProjectCard";
 import { FeaturedProjectCard } from "@/components/common/FeaturedProjectCard";
 import { CaseStudyModal } from "@/components/common/CaseStudyModal";
+import { TiltCard3D } from "@/components/common/TiltCard3D";
 import { PROJECTS } from "@/data/projects";
 import type { Project } from "@/types";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const FILTERS = ["All", "MERN", "React", "Next.js", "TypeScript", "AI"];
+const FILTERS = ["All", "MERN", "Python", "React", "Next.js", "TypeScript", "AI"];
 
 export function ProjectsSection() {
   const [activeFilter, setActiveFilter] = useState("All");
@@ -54,6 +55,9 @@ export function ProjectsSection() {
     if (filter === "MERN") {
       return tags.includes("react.js") && tags.includes("node.js") && tags.includes("mongodb");
     }
+    if (filter === "Python") {
+      return tags.some((t) => t.includes("python") || t.includes("fastapi"));
+    }
     if (filter === "React") {
       return tags.some((t) => t.includes("react"));
     }
@@ -85,7 +89,7 @@ export function ProjectsSection() {
         
         {/* Header */}
         <div className="projects-heading-wrapper">
-          <SectionHeading eyebrow="03. projects" title="Featured Projects" className="max-w-2xl" />
+          <SectionHeading eyebrow="06. projects" title="Featured Projects" className="max-w-2xl" />
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-text-muted sm:text-lg">
             Real-world applications I&apos;ve designed and built using modern frontend, backend, database, payment, and AI technologies.
           </p>
@@ -124,11 +128,13 @@ export function ProjectsSection() {
             >
               {/* Featured Project Layout */}
               {isFeaturedVisible && (
-                <FeaturedProjectCard
-                  project={featuredProject}
-                  delay={0.05}
-                  onOpenCaseStudy={handleOpenCaseStudy}
-                />
+                <TiltCard3D maxTilt={4} className="rounded-3xl">
+                  <FeaturedProjectCard
+                    project={featuredProject}
+                    delay={0.05}
+                    onOpenCaseStudy={handleOpenCaseStudy}
+                  />
+                </TiltCard3D>
               )}
 
               {/* Grid of Other Projects */}
@@ -144,11 +150,13 @@ export function ProjectsSection() {
                         exit={{ opacity: 0, scale: 0.9 }}
                         transition={{ duration: 0.25 }}
                       >
-                        <ProjectCard
-                          project={project}
-                          delay={0.08 + i * 0.05}
-                          onOpenCaseStudy={handleOpenCaseStudy}
-                        />
+                        <TiltCard3D maxTilt={6} className="rounded-2xl">
+                          <ProjectCard
+                            project={project}
+                            delay={0.08 + i * 0.05}
+                            onOpenCaseStudy={handleOpenCaseStudy}
+                          />
+                        </TiltCard3D>
                       </motion.div>
                     ))}
                   </AnimatePresence>

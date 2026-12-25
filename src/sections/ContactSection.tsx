@@ -2,6 +2,7 @@ import { Mail, Phone, MapPin } from "lucide-react";
 import { SectionHeading } from "@/components/common/SectionHeading";
 import { FadeIn } from "@/components/common/FadeIn";
 import { ContactForm } from "@/components/common/ContactForm";
+import { TiltCard3D } from "@/components/common/TiltCard3D";
 import { IconButton } from "@/components/ui/IconButton";
 import { SITE } from "@/data/site";
 import { SOCIAL_LINKS } from "@/data/socials";
@@ -21,7 +22,7 @@ export function ContactSection() {
     <section id="contact" className="relative py-24 sm:py-32">
       <div className="section-container">
         <SectionHeading
-          eyebrow="08. contact"
+          eyebrow="11. contact"
           title="Have a Project in Mind?"
           align="center"
         />
@@ -35,7 +36,8 @@ export function ContactSection() {
         <div className="mx-auto mt-14 grid max-w-4xl gap-8 lg:grid-cols-5">
           {/* Contact info */}
           <FadeIn delay={0.15} className="lg:col-span-2">
-            <div className="glass-card h-full rounded-2xl p-6 sm:p-8">
+            <TiltCard3D maxTilt={6} className="rounded-2xl">
+              <div className="glass-card h-full rounded-2xl p-6 sm:p-8">
               <h3 className="eyebrow mb-6">contact info</h3>
               <ul className="space-y-5">
                 {CONTACT_ROWS.map((row) => {
@@ -74,7 +76,8 @@ export function ContactSection() {
                   <IconButton key={link.label} link={link} />
                 ))}
               </div>
-            </div>
+              </div>
+            </TiltCard3D>
           </FadeIn>
 
           {/* Message form */}

@@ -84,7 +84,7 @@ export function Navbar() {
                   {isActive && (
                     <motion.span
                       layoutId="nav-active-pill"
-                      className="absolute inset-0 rounded-full border border-primary/20 bg-primary/10 shadow-[0_0_12px_rgba(139,92,246,0.15)]"
+                      className="absolute inset-0 rounded-full border border-[#d4af6a]/30 bg-[#d4af6a]/10 shadow-[0_0_16px_rgba(212,175,106,0.22)]"
                       transition={{ type: "spring", stiffness: 350, damping: 30 }}
                     />
                   )}

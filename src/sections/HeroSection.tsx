@@ -1,284 +1,398 @@
-import { useRef, useEffect } from "react";
-import gsap from "gsap";
-import { useGSAP } from "@gsap/react";
-import { ArrowRight, FileDown, ChevronDown, MessageSquare } from "lucide-react";
-import { FloatingBlobs } from "@/components/common/FloatingBlobs";
-import { Button } from "@/components/ui/Button";
-import { IconButton } from "@/components/ui/IconButton";
+import { useRef, useState } from "react";
+import {
+  motion,
+  useScroll,
+  useTransform,
+  useMotionValueEvent,
+} from "framer-motion";
+import {
+  ArrowRight,
+  FileDown,
+  Server,
+  BrainCircuit,
+  Layers3,
+} from "lucide-react";
 import { SITE } from "@/data/site";
-import { SOCIAL_LINKS } from "@/data/socials";
 import { scrollToSection } from "@/utils/scroll";
-import { TextMaskReveal } from "@/components/common/TextMaskReveal";
 import { MagneticButton } from "@/components/common/MagneticButton";
+import { HeroPortrait3D } from "@/components/three/HeroPortrait3D";
 
-const TECH_ELEMENTS = [
-  { name: "React", top: "10%", left: "-10%", delay: 0 },
-  { name: "TypeScript", top: "80%", left: "-5%", delay: 0.2 },
-  { name: "Node.js", top: "15%", right: "-10%", delay: 0.4 },
-  { name: "MongoDB", top: "75%", right: "-5%", delay: 0.6 },
-  { name: "GSAP", top: "45%", left: "-15%", delay: 0.8 },
-  { name: "AI", top: "40%", right: "-12%", delay: 1.0 },
+const SCROLL_BEATS = ["01", "02", "03"];
+
+const ARCH_PILLARS = [
+  {
+    icon: Server,
+    title: "35+ Modular REST APIs",
+    desc: "MVC Express.js & FastAPI services secured with JWT, Google OAuth & RBAC.",
+  },
+  {
+    icon: BrainCircuit,
+    title: "22 Callable AI Tools",
+    desc: "Agentic LLM shopping & health assistants built on OpenRouter tool calling.",
+  },
+  {
+    icon: Layers3,
+    title: "Async Data Pipelines",
+    desc: "Celery, Redis, PostgreSQL (pgvector) & S3 document processing with zero lag.",
+  },
 ];
 
+const IMPACT_STATS = [
+  { value: "25+", label: "Live Websites Shipped" },
+  { value: "35+", label: "REST API Endpoints" },
+  { value: "22", label: "AI Assistant Tools" },
+  { value: "7.54", label: "MCA ’26 Final CGPA" },
+];
+
+/**
+ * 3-Beat Hero Section powered by the REAL Three.js Exploded Titanium Gyroscope.
+ * - Portrait stays completely calm, sharp, and untouched on Beat 01 (never spins,
+ *   shrinks, or dims behind text!). It simply scrolls away upward cleanly.
+ * - Beat 02: Exploded 3D gyroscope sits left while Architecture glass cards appear right.
+ * - Beat 03: Gyroscope locks back together at center behind the 4 Production metrics.
+ */
 export function HeroSection() {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const bgOrbRef = useRef<HTMLDivElement>(null);
-  const visualRef = useRef<HTMLDivElement>(null);
-  const techElementsRef = useRef<(HTMLDivElement | null)[]>([]);
+  const wrapperRef = useRef<HTMLElement>(null);
+  const [activeBeat, setActiveBeat] = useState(0);
 
-  useGSAP(() => {
-    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (prefersReducedMotion) return;
+  const { scrollYProgress } = useScroll({
+    target: wrapperRef,
+    offset: ["start start", "end end"],
+  });
 
-    // Cinematic Entrance Timeline
-    const tl = gsap.timeline({ defaults: { ease: "expo.out" } });
+  useMotionValueEvent(scrollYProgress, "change", (latest) => {
+    if (latest < 0.34) setActiveBeat(0);
+    else if (latest < 0.69) setActiveBeat(1);
+    else setActiveBeat(2);
+  });
 
-    tl.fromTo(".hero-bg-glow", { opacity: 0 }, { opacity: 1, duration: 1.5, ease: "power2.inOut" })
-      .fromTo(".hero-badge", { opacity: 0, scale: 0.9, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.8 }, "-=1.0")
-      .fromTo(".hero-name", { opacity: 0, y: 15 }, { opacity: 1, y: 0, duration: 0.8 }, "-=0.6")
-      // Title is handled by TextMaskReveal, so we just stagger the rest
-      .fromTo(".hero-subtitle", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.8 }, "-=0.4")
-      .fromTo(".hero-desc", { opacity: 0, y: 15 }, { opacity: 1, y: 0, duration: 0.8 }, "-=0.6")
-      .fromTo(".hero-ctas", { opacity: 0, y: 15 }, { opacity: 1, y: 0, duration: 0.8 }, "-=0.6")
-      .fromTo(".hero-socials", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.6 }, "-=0.6")
-      .fromTo(visualRef.current, { opacity: 0, scale: 0.95, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: 1.2, ease: "power3.out" }, "-=1.0");
+  // Beat 01 (Identity + untouched calm Portrait) simply glides upward out of view
+  const beat1Opacity = useTransform(scrollYProgress, [0, 0.22, 0.34], [1, 1, 0]);
+  const beat1Y = useTransform(scrollYProgress, [0, 0.34], [0, -110]);
 
-    // Floating Tech Elements Animation
-    techElementsRef.current.forEach((el, index) => {
-      if (!el) return;
-      
-      // Entrance
-      gsap.fromTo(el, 
-        { opacity: 0, scale: 0, rotation: -15 }, 
-        { opacity: 1, scale: 1, rotation: 0, duration: 1, delay: 1.2 + (index * 0.1), ease: "back.out(1.5)" }
-      );
+  // Beat 02 (Architecture cards alongside the exploded 3D gyroscope on the left)
+  const beat2Opacity = useTransform(
+    scrollYProgress,
+    [0.29, 0.4, 0.58, 0.69],
+    [0, 1, 1, 0]
+  );
+  const beat2Y = useTransform(
+    scrollYProgress,
+    [0.29, 0.42, 0.58, 0.69],
+    [48, 0, 0, -48]
+  );
 
-      // Continuous float
-      gsap.to(el, {
-        y: "random(-15, 15)",
-        x: "random(-10, 10)",
-        rotation: "random(-5, 5)",
-        duration: "random(3, 5)",
-        repeat: -1,
-        yoyo: true,
-        ease: "sine.inOut",
-        delay: 2.5
-      });
-    });
+  // Beat 03 (Impact finale over the re-assembled centered 3D titanium gyroscope)
+  const beat3Opacity = useTransform(scrollYProgress, [0.65, 0.77, 1], [0, 1, 1]);
+  const beat3Y = useTransform(scrollYProgress, [0.65, 0.79, 1], [48, 0, 0]);
 
-    // Subtle Orb Animation
-    gsap.to(bgOrbRef.current, {
-      x: "10%",
-      y: "10%",
-      duration: 10,
-      repeat: -1,
-      yoyo: true,
-      ease: "sine.inOut"
-    });
-
-  }, { scope: containerRef });
-
-  // Mouse Parallax
-  useEffect(() => {
-    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const isTouch = window.matchMedia("(pointer: coarse)").matches;
-    if (prefersReducedMotion || isTouch) return;
-
-    const handleMouseMove = (e: MouseEvent) => {
-      const { clientX, clientY } = e;
-      const centerX = window.innerWidth / 2;
-      const centerY = window.innerHeight / 2;
-      
-      const moveX = (clientX - centerX) / centerX;
-      const moveY = (clientY - centerY) / centerY;
-
-      // Background moves slightly
-      gsap.to(".hero-bg-parallax", { x: moveX * -15, y: moveY * -15, duration: 1, ease: "power2.out" });
-      
-      // Middle layer (visual) moves slightly more
-      gsap.to(visualRef.current, { x: moveX * -25, y: moveY * -25, duration: 1, ease: "power2.out", rotationY: moveX * 5, rotationX: moveY * -5 });
-      
-      // Foreground (tech elements) moves most
-      techElementsRef.current.forEach(el => {
-        if (el) {
-          gsap.to(el, { x: moveX * -40, y: moveY * -40, duration: 1, ease: "power2.out" });
-        }
-      });
-    };
-
-    window.addEventListener("mousemove", handleMouseMove);
-    return () => window.removeEventListener("mousemove", handleMouseMove);
-  }, []);
+  const progressBarScaleY = useTransform(scrollYProgress, [0, 1], [0.08, 1]);
 
   return (
     <section
       id="home"
-      ref={containerRef}
-      className="relative flex min-h-screen items-center overflow-hidden pt-28 pb-20 sm:pt-32 sm:pb-24 perspective-[1000px]"
+      ref={wrapperRef}
+      className="relative h-[285vh] w-full"
     >
-      <FloatingBlobs />
-      
-      {/* Subtle Animated Background Orb */}
-      <div 
-        ref={bgOrbRef}
-        className="hero-bg-parallax absolute top-1/4 left-1/4 w-[50vw] h-[50vw] rounded-full bg-primary/5 blur-[120px] -z-20 pointer-events-none"
-      />
-      
-      <div
-        aria-hidden
-        className="hero-bg-glow hero-bg-parallax pointer-events-none absolute inset-0 -z-10 opacity-[0.12]"
-        style={{
-          backgroundImage:
-            "radial-gradient(circle, rgba(248,250,252,0.4) 1px, transparent 1px)",
-          backgroundSize: "32px 32px",
-        }}
-      />
+      {/* Sticky 100vh stage revealing the 3 beats over the live Three.js gyroscope */}
+      <div className="sticky top-0 flex h-screen w-full items-center overflow-hidden">
+        {/* Soft vignette + subtle dark studio floor horizon glow */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_62%_56%_at_65%_50%,rgba(212,175,106,0.09),transparent_65%),radial-gradient(ellipse_75%_24%_at_50%_96%,rgba(212,175,106,0.08),transparent_70%)]"
+        />
+        {/* Ultra-subtle architectural horizon hairline */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-[14%] -z-10 h-px bg-gradient-to-r from-transparent via-white/[0.06] to-transparent"
+        />
 
-      <div className="section-container">
-        <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
-          
-          {/* Left Column: Text Content */}
-          <div className="text-left flex flex-col items-start lg:col-span-7">
-            {/* 1. Status Badge */}
-            <div className="hero-badge inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-4 py-1.5 backdrop-blur-xl mb-6 shadow-[0_0_15px_rgba(52,211,153,0.1)]">
-              <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
-              <span className="font-mono text-[0.75rem] text-emerald-300 font-semibold tracking-wide uppercase">
-                Available for Full-Time & Freelance
+        <div className="section-container relative flex h-full w-full items-center">
+          {/* ================= BEAT 01: IDENTITY + UNTOUCHED PORTRAIT ================= */}
+          <motion.div
+            style={{ opacity: beat1Opacity, y: beat1Y }}
+            className={`relative z-20 grid w-full items-center gap-10 lg:grid-cols-12 lg:gap-8 ${
+              activeBeat === 0 ? "pointer-events-auto" : "pointer-events-none"
+            }`}
+          >
+            {/* Left Copy */}
+            <div className="flex flex-col items-start text-left lg:col-span-7">
+              <motion.div
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+                className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-white/[0.03] px-4 py-1.5 backdrop-blur-xl"
+              >
+                <span className="h-1.5 w-1.5 rounded-full bg-[#d4af6a] shadow-[0_0_10px_rgba(212,175,106,0.95)]" />
+                <span className="font-mono text-[0.68rem] tracking-[0.1em] text-[#c9ccd1] uppercase">
+                  Available for Backend &amp; Node.js Roles
+                </span>
+              </motion.div>
+
+              <h1
+                style={{ perspective: 1100 }}
+                className="font-display text-5xl font-semibold leading-[1.02] tracking-[-0.04em] text-[#f5f5f7] sm:text-6xl xl:text-[4.65rem]"
+              >
+                <span className="flex flex-wrap gap-x-[0.26em]">
+                  {`${SITE.name}.`.split(" ").map((word, idx) => (
+                    <span
+                      key={`${word}-${idx}`}
+                      className="inline-block overflow-hidden py-[0.04em]"
+                    >
+                      <motion.span
+                        initial={{ y: "110%", opacity: 0, rotateX: -72 }}
+                        animate={{ y: "0%", opacity: 1, rotateX: 0 }}
+                        transition={{
+                          duration: 0.88,
+                          delay: 0.1 + idx * 0.085,
+                          ease: [0.16, 1, 0.3, 1],
+                        }}
+                        style={{ transformOrigin: "bottom center" }}
+                        className="inline-block will-change-transform"
+                      >
+                        {word}
+                      </motion.span>
+                    </span>
+                  ))}
+                </span>
+
+                <span className="mt-1 flex flex-wrap gap-x-[0.22em] text-[3.4rem] leading-[1.08] sm:text-[4.4rem] xl:text-[5.25rem]">
+                  {["Backend", "&", "AI", "Engineer."].map((word, idx) => (
+                    <span
+                      key={`${word}-${idx}`}
+                      className="inline-block overflow-hidden py-[0.06em] pr-[0.14em]"
+                    >
+                      <motion.span
+                        initial={{ y: "112%", opacity: 0, rotateX: -78 }}
+                        animate={{ y: "0%", opacity: 1, rotateX: 0 }}
+                        transition={{
+                          duration: 0.92,
+                          delay: 0.34 + idx * 0.08,
+                          ease: [0.16, 1, 0.3, 1],
+                        }}
+                        style={{ transformOrigin: "bottom center" }}
+                        className="font-editorial text-gradient-gold inline-block pr-[0.06em] will-change-transform"
+                      >
+                        {word}
+                      </motion.span>
+                    </span>
+                  ))}
+                </span>
+              </h1>
+
+              <motion.p
+                initial={{ opacity: 0, y: 14, filter: "blur(6px)" }}
+                animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                transition={{
+                  duration: 0.85,
+                  delay: 0.62,
+                  ease: [0.16, 1, 0.3, 1],
+                }}
+                className="mt-5 max-w-md text-base text-[#98989f] sm:text-lg"
+              >
+                Node.js &middot; FastAPI &middot; PostgreSQL &middot; Agentic AI
+              </motion.p>
+
+              <motion.div
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{
+                  duration: 0.8,
+                  delay: 0.24,
+                  ease: [0.16, 1, 0.3, 1],
+                }}
+                className="mt-9 flex flex-wrap items-center gap-4"
+              >
+                <MagneticButton strength={16}>
+                  <button
+                    type="button"
+                    onClick={() => scrollToSection("projects")}
+                    className="group inline-flex cursor-pointer items-center gap-2.5 rounded-full bg-gradient-to-r from-[#e6c98e] via-[#d4af6a] to-[#c69d52] px-7 py-3.5 text-sm font-semibold tracking-tight text-[#060607] shadow-[0_14px_36px_-10px_rgba(212,175,106,0.55)] transition-all duration-300 hover:brightness-110 active:scale-[0.98]"
+                  >
+                    <span>View Projects</span>
+                    <ArrowRight
+                      size={16}
+                      className="transition-transform duration-300 group-hover:translate-x-1"
+                    />
+                  </button>
+                </MagneticButton>
+
+                <MagneticButton strength={16}>
+                  <a
+                    href={SITE.resumeUrl}
+                    download
+                    className="inline-flex items-center gap-2 rounded-full border border-white/14 bg-white/[0.03] px-7 py-3.5 text-sm font-medium text-[#f5f5f7] backdrop-blur-xl transition-all duration-300 hover:border-[#d4af6a]/45 hover:bg-white/[0.06]"
+                  >
+                    <FileDown size={15} className="text-[#d4af6a]" />
+                    <span>Resume</span>
+                  </a>
+                </MagneticButton>
+              </motion.div>
+            </div>
+
+            {/* Right: Calm, sharp, untouched 3D Spatial Portrait */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.95, delay: 0.14, ease: [0.16, 1, 0.3, 1] }}
+              className="flex justify-center lg:col-span-5 lg:justify-end"
+            >
+              <HeroPortrait3D />
+            </motion.div>
+          </motion.div>
+
+          {/* ================= BEAT 02: EXPLODED 3D GYROSCOPE + ARCHITECTURE ================= */}
+          <motion.div
+            style={{ opacity: beat2Opacity, y: beat2Y }}
+            className={`absolute inset-x-0 z-20 mx-auto flex w-full max-w-2xl flex-col items-start px-5 lg:left-auto lg:right-8 lg:mx-0 lg:w-[50%] lg:px-0 ${
+              activeBeat === 1 ? "pointer-events-auto" : "pointer-events-none"
+            }`}
+          >
+            <span className="eyebrow mb-4">exploded architecture</span>
+            <h2 className="font-display text-4xl font-semibold leading-[1.06] tracking-[-0.035em] text-[#f5f5f7] sm:text-5xl">
+              Engineered for{" "}
+              <span className="font-editorial text-gradient-gold text-[2.85rem] sm:text-[3.7rem]">
+                Speed &amp; Security.
               </span>
-            </div>
-
-            {/* Name */}
-            <div className="hero-name mb-3 text-lg sm:text-xl font-medium text-text-muted font-display">
-              Hi, I&apos;m <span className="text-text font-bold">{SITE.name}</span>
-            </div>
-
-            {/* 2. Headline & Stack positioning */}
-            <TextMaskReveal 
-              text="Full Stack MERN Developer Building Fast, Secure & Scalable Web Apps" 
-              className="text-4xl font-black leading-[1.1] tracking-[-0.03em] text-text sm:text-5xl md:text-6xl mb-6 font-display"
-              delay={0.6}
-            />
-
-            <div className="hero-subtitle font-display text-lg sm:text-xl font-semibold tracking-tight text-primary mb-6">
-              MERN Stack &bull; Next.js &bull; Node.js
-            </div>
-
-            {/* 3. Professional Description */}
-            <p className="hero-desc text-base leading-relaxed text-text-muted sm:text-lg max-w-xl">
-              MCA graduate and Full Stack Developer focused on building modern web applications, REST APIs, e-commerce platforms, and AI-powered solutions.
+            </h2>
+            <p className="mt-4 max-w-lg text-sm leading-relaxed text-[#98989f] sm:text-base">
+              Three decoupled backend layers orbiting together—APIs, AI tool-calling, and asynchronous data pipelines.
             </p>
 
-            {/* 4, 5, 6. CTAs */}
-            <div className="hero-ctas mt-8 flex flex-col items-center justify-start gap-4 sm:flex-row w-full sm:w-auto relative z-20">
-              <MagneticButton strength={20}>
-                <Button
-                  variant="primary"
-                  size="lg"
-                  icon={<ArrowRight size={18} />}
-                  iconPosition="right"
-                  onClick={() => scrollToSection("projects")}
-                  className="w-full sm:w-auto min-w-[180px]"
-                >
-                  View My Projects
-                </Button>
-              </MagneticButton>
-              <MagneticButton strength={20}>
-                <Button
-                  variant="outline"
-                  size="lg"
-                  icon={<MessageSquare size={18} />}
-                  onClick={() => scrollToSection("contact")}
-                  className="w-full sm:w-auto min-w-[180px]"
-                >
-                  Let&apos;s Work Together
-                </Button>
-              </MagneticButton>
-              <MagneticButton strength={30}>
-                <Button
-                  as="a"
-                  href={SITE.resumeUrl}
-                  download
-                  variant="ghost"
-                  size="md"
-                  icon={<FileDown size={16} />}
-                  className="text-text-muted hover:text-text w-full sm:w-auto py-2.5 justify-center"
-                >
-                  Resume
-                </Button>
-              </MagneticButton>
+            <div className="mt-7 grid w-full gap-3.5">
+              {ARCH_PILLARS.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <div
+                    key={item.title}
+                    className="glass-card flex items-start gap-4 rounded-2xl p-4 sm:p-5"
+                  >
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#d4af6a]/25 bg-[#d4af6a]/10 text-[#d4af6a]">
+                      <Icon size={18} />
+                    </div>
+                    <div>
+                      <h3 className="font-display text-base font-semibold text-[#f5f5f7]">
+                        {item.title}
+                      </h3>
+                      <p className="mt-1 text-xs leading-relaxed text-[#98989f] sm:text-sm">
+                        {item.desc}
+                      </p>
+                    </div>
+                  </div>
+                );
+              })}
             </div>
+          </motion.div>
 
-            {/* 7. Social Links */}
-            <div className="hero-socials mt-10 flex items-center gap-4 relative z-20">
-              {SOCIAL_LINKS.filter((link) => ["GitHub", "LinkedIn"].includes(link.label)).map((link) => (
-                <IconButton key={link.label} link={link} />
+          {/* ================= BEAT 03: RE-ASSEMBLED CORE + IMPACT FINALE ================= */}
+          <motion.div
+            style={{ opacity: beat3Opacity, y: beat3Y }}
+            className={`absolute inset-x-0 z-20 mx-auto flex w-full max-w-4xl flex-col items-center px-5 text-center ${
+              activeBeat === 2 ? "pointer-events-auto" : "pointer-events-none"
+            }`}
+          >
+            <span className="eyebrow mb-4">precision delivered</span>
+            <h2 className="font-display text-4xl font-semibold leading-[1.06] tracking-[-0.035em] text-[#f5f5f7] sm:text-5xl md:text-6xl">
+              Proven in{" "}
+              <span className="font-editorial text-gradient-gold text-[2.95rem] sm:text-[4rem] md:text-[4.8rem]">
+                Production.
+              </span>
+            </h2>
+
+            <div className="mt-10 grid w-full grid-cols-2 gap-4 sm:grid-cols-4 sm:gap-5">
+              {IMPACT_STATS.map((stat) => (
+                <div
+                  key={stat.label}
+                  className="glass-card flex flex-col items-center justify-center rounded-3xl px-4 py-7 sm:py-9"
+                >
+                  <div className="font-display text-4xl font-semibold tracking-tight text-gradient sm:text-5xl">
+                    {stat.value}
+                  </div>
+                  <div className="mt-2 font-mono text-[0.65rem] uppercase tracking-[0.12em] text-[#98989f]">
+                    {stat.label}
+                  </div>
+                </div>
               ))}
             </div>
-          </div>
 
-          {/* Right Column: IDE Code Window Visual Element */}
-          <div className="lg:col-span-5 flex justify-center w-full relative">
-            
-            {/* Floating Tech Elements */}
-            {TECH_ELEMENTS.map((tech, index) => (
-              <div 
-                key={tech.name}
-                ref={(el) => { techElementsRef.current[index] = el; }}
-                className="absolute z-10 px-3 py-1.5 rounded-lg bg-bg-elevated/80 border border-white/10 backdrop-blur-md shadow-lg font-mono text-[10px] text-text-muted hidden sm:block pointer-events-none"
-                style={{ top: tech.top, left: tech.left, right: tech.right }}
+            <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
+              <MagneticButton strength={16}>
+                <button
+                  type="button"
+                  onClick={() => scrollToSection("projects")}
+                  className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-gradient-to-r from-[#e6c98e] via-[#d4af6a] to-[#c69d52] px-7 py-3.5 text-sm font-semibold text-[#060607] shadow-[0_14px_36px_-10px_rgba(212,175,106,0.5)] transition-all hover:brightness-110"
+                >
+                  <span>Explore My Work</span>
+                  <ArrowRight size={16} />
+                </button>
+              </MagneticButton>
+              <button
+                type="button"
+                onClick={() => scrollToSection("contact")}
+                className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-white/14 bg-white/[0.04] px-7 py-3.5 text-sm font-medium text-[#f5f5f7] backdrop-blur-xl transition-all hover:border-[#d4af6a]/45"
               >
-                {tech.name}
-              </div>
-            ))}
-
-            <div ref={visualRef} className="glass-card w-full max-w-md rounded-2xl border border-white/10 bg-bg-elevated/70 shadow-2xl p-5 font-mono text-xs select-none relative z-0 transform-gpu">
-              {/* editor header */}
-              <div className="flex items-center justify-between pb-3.5 border-b border-white/5 mb-4 text-text-dim text-[10px]">
-                <div className="flex items-center gap-1.5">
-                  <span className="h-2.5 w-2.5 rounded-full bg-[#FF5F56]/80" />
-                  <span className="h-2.5 w-2.5 rounded-full bg-[#FFBD2E]/80" />
-                  <span className="h-2.5 w-2.5 rounded-full bg-[#27C93F]/80" />
-                  <span className="ml-2 font-mono text-text-muted">server.ts</span>
-                </div>
-                <span className="text-primary font-semibold">TypeScript</span>
-              </div>
-              {/* code body */}
-              <pre className="text-left text-[11px] leading-relaxed overflow-x-auto text-text-muted space-y-1 scrollbar-none">
-                <code>
-                  <span className="text-purple-400">import</span> express <span className="text-purple-400">from</span> <span className="text-emerald-400">&quot;express&quot;</span>;<br />
-                  <span className="text-purple-400">import</span> &#123; openRouter &#125; <span className="text-purple-400">from</span> <span className="text-emerald-400">&quot;@/lib/ai&quot;</span>;<br />
-                  <br />
-                  <span className="text-purple-400">const</span> app = <span className="text-blue-400">express</span>();<br />
-                  <br />
-                  <span className="text-text-dim">// AI Shopping Assistant Endpoint</span><br />
-                  app.<span className="text-blue-400">post</span>(<span className="text-emerald-400">&quot;/api/chat&quot;</span>, <span className="text-purple-400">async</span> (req, res) =&gt; &#123;<br />
-                  &nbsp;&nbsp;<span className="text-purple-400">const</span> &#123; query, cartItems &#125; = req.body;<br />
-                  &nbsp;&nbsp;<span className="text-purple-400">const</span> suggestion = <span className="text-purple-400">await</span> openRouter.<span className="text-blue-400">suggest</span>(&#123;<br />
-                  &nbsp;&nbsp;&nbsp;&nbsp;prompt: query,<br />
-                  &nbsp;&nbsp;&nbsp;&nbsp;context: cartItems<br />
-                  &nbsp;&nbsp;&#125;);<br />
-                  &nbsp;&nbsp;res.<span className="text-blue-400">json</span>(&#123; suggestion &#125;);<br />
-                  &#125;);<br />
-                  <br />
-                  app.<span className="text-blue-400">listen</span>(<span className="text-amber-400">3000</span>, () =&gt; <span className="text-blue-400">console</span>.<span className="text-blue-400">log</span>(<span className="text-emerald-400">&quot;Server live!&quot;</span>));
-                </code>
-              </pre>
+                Let&apos;s Talk
+              </button>
             </div>
+          </motion.div>
+        </div>
+
+        {/* Right-edge Vertical Scroll Beat Indicator (01 / 02 / 03) */}
+        <div
+          aria-hidden="true"
+          className="absolute right-5 top-1/2 z-30 hidden -translate-y-1/2 flex-col items-center gap-3 md:flex"
+        >
+          <div className="relative h-28 w-[2px] overflow-hidden rounded-full bg-white/10">
+            <motion.div
+              style={{ scaleY: progressBarScaleY, transformOrigin: "top" }}
+              className="h-full w-full bg-gradient-to-b from-[#e6c98e] to-[#d4af6a]"
+            />
           </div>
-
+          <div className="flex flex-col items-center gap-1.5 font-mono text-[0.62rem] tracking-widest">
+            {SCROLL_BEATS.map((label, idx) => (
+              <span
+                key={label}
+                className={
+                  activeBeat === idx
+                    ? "text-[#d4af6a] font-semibold"
+                    : "text-[#636369]"
+                }
+              >
+                {label}
+              </span>
+            ))}
+          </div>
         </div>
+
+        {/* Sleek Animated Vertical Gold Hairline Scroll Cue */}
+        <button
+          type="button"
+          onClick={() => {
+            if (activeBeat === 0) {
+              window.scrollTo({
+                top: window.innerHeight * 0.95,
+                behavior: "smooth",
+              });
+            } else if (activeBeat === 1) {
+              window.scrollTo({
+                top: window.innerHeight * 1.9,
+                behavior: "smooth",
+              });
+            } else {
+              scrollToSection("about");
+            }
+          }}
+          aria-label="Scroll to next 3D chapter"
+          className="absolute bottom-5 left-1/2 z-30 flex -translate-x-1/2 cursor-pointer flex-col items-center px-3 py-1 text-[#86868b] outline-none transition-colors hover:text-[#d4af6a] focus:outline-none focus-visible:outline-none"
+        >
+          <span className="relative h-10 w-px overflow-hidden bg-white/15">
+            <span
+              className="absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-transparent via-[#e6c98e] to-[#d4af6a]"
+              style={{ animation: "scroll-line-pulse 1.9s ease-in-out infinite" }}
+            />
+          </span>
+        </button>
       </div>
-
-      <button
-        type="button"
-        onClick={() => scrollToSection("about")}
-        aria-label="Scroll to About section"
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 text-text-dim hover:text-text-muted transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-4 rounded-full z-20"
-      >
-        <div className="animate-bounce">
-          <ChevronDown size={22} />
-        </div>
-      </button>
     </section>
   );
 }

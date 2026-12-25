@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { CheckCircle, ShieldCheck, Zap, GitPullRequest, Code2, Users } from "lucide-react";
 import { SectionHeading } from "@/components/common/SectionHeading";
+import { TiltCard3D } from "@/components/common/TiltCard3D";
 
 interface Benefit {
   title: string;
@@ -63,7 +64,7 @@ export function WhyWorkWithMeSection() {
     <section id="why-me" className="relative py-24 sm:py-32 bg-white/[0.01]">
       <div className="section-container">
         <SectionHeading
-          eyebrow="05. advantage"
+          eyebrow="07. advantage"
           title="Why Work With Me?"
           className="max-w-2xl"
         />
@@ -78,23 +79,22 @@ export function WhyWorkWithMeSection() {
           {BENEFITS.map((benefit, index) => {
             const Icon = benefit.icon;
             return (
-              <motion.div
-                key={index}
-                variants={cardVariants}
-                whileHover={{ y: -4 }}
-                className="glass-card flex gap-4 rounded-2xl p-6 transition-all duration-300 hover:border-primary/20 hover:bg-white/[0.02]"
-              >
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
-                  <Icon size={20} />
-                </div>
-                <div>
-                  <h3 className="font-display text-base font-bold text-text">
-                    {benefit.title}
-                  </h3>
-                  <p className="mt-2 text-sm text-text-muted leading-relaxed">
-                    {benefit.description}
-                  </p>
-                </div>
+              <motion.div key={index} variants={cardVariants} className="h-full">
+                <TiltCard3D maxTilt={7} className="rounded-2xl">
+                  <div className="glass-card flex h-full gap-4 rounded-2xl p-6 transition-all duration-300 hover:border-primary/30 hover:bg-white/[0.02]">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                      <Icon size={20} />
+                    </div>
+                    <div>
+                      <h3 className="font-display text-base font-bold text-text">
+                        {benefit.title}
+                      </h3>
+                      <p className="mt-2 text-sm text-text-muted leading-relaxed">
+                        {benefit.description}
+                      </p>
+                    </div>
+                  </div>
+                </TiltCard3D>
               </motion.div>
             );
           })}

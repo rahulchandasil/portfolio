@@ -2,9 +2,11 @@ import { useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import { MapPin, ArrowUpRight, Sparkles } from "lucide-react";
 import { SectionHeading } from "@/components/common/SectionHeading";
-import { TerminalWindow } from "@/components/common/TerminalWindow";
+import { TiltCard3D } from "@/components/common/TiltCard3D";
 import { ABOUT_PARAGRAPHS, QUICK_FACTS } from "@/data/about";
+import { scrollToSection } from "@/utils/scroll";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -53,7 +55,7 @@ export function AboutSection() {
   return (
     <section id="about" ref={containerRef} className="relative py-24 sm:py-32">
       <div className="section-container">
-        <SectionHeading eyebrow="01. about" title="About Me" />
+        <SectionHeading eyebrow="02. about" title="About Me" />
 
         <div className="mt-14 grid gap-14 lg:grid-cols-5 lg:items-start lg:gap-10">
           
@@ -94,20 +96,105 @@ export function AboutSection() {
             </div>
           </div>
 
-          {/* Right Block: Interactive Terminal Window */}
+          {/* Right Block: Luxury 3D Engineer Dossier Card */}
           <div className="about-terminal-window flex justify-center lg:col-span-2 lg:justify-end">
-            <TerminalWindow
-              title="about.sh"
-              lines={[
-                { type: "prompt", text: "whoami" },
-                { text: "rahul-chanda-sil", tone: "primary" },
-                { type: "prompt", text: "cat education.txt" },
-                { text: "MCA Graduate", tone: "muted" },
-                { type: "prompt", text: "cat stack.json" },
-                { text: "{ backend: [Node.js, Express.js, MongoDB],", tone: "accent" },
-                { text: "  frontend: [React.js, Tailwind, Bootstrap] }", tone: "accent" },
-              ]}
-            />
+            <TiltCard3D maxTilt={8} className="w-full max-w-md rounded-3xl">
+              <div className="glass-card group relative overflow-hidden rounded-3xl border border-white/[0.11] bg-[#0a0a0d]/88 p-6 sm:p-7 backdrop-blur-2xl">
+                {/* Top specular champagne hairline */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-[#e6c98e]/70 to-transparent"
+                />
+                {/* Soft inner spotlight */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -top-20 -right-20 h-48 w-48 rounded-full bg-[#d4af6a]/12 blur-3xl transition-opacity duration-500 group-hover:opacity-100 opacity-60"
+                />
+                {/* Giant faint editorial monogram watermark */}
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -bottom-5 right-4 select-none font-editorial text-8xl leading-none text-[#d4af6a]/[0.06]"
+                >
+                  RCS
+                </span>
+
+                {/* Header */}
+                <div className="relative z-10 flex items-center justify-between border-b border-white/[0.08] pb-4">
+                  <div className="flex items-center gap-2">
+                    <span className="h-2 w-2 rounded-full bg-[#d4af6a] shadow-[0_0_12px_rgba(212,175,106,0.95)]" />
+                    <span className="font-mono text-[0.65rem] uppercase tracking-[0.16em] text-[#e6c98e]">
+                      Engineer Profile
+                    </span>
+                  </div>
+                  <span className="inline-flex items-center gap-1 rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-1 font-mono text-[0.62rem] text-[#98989f]">
+                    <MapPin size={10} className="text-[#d4af6a]" />
+                    Kolkata, IN
+                  </span>
+                </div>
+
+                {/* Apple Pro-style Spec Rows */}
+                <dl className="relative z-10 mt-5 space-y-4">
+                  {[
+                    { label: "Focus", value: "Junior Node.js & Backend Dev" },
+                    { label: "Current", value: "Web Dev @ Digital Exposure" },
+                    { label: "Education", value: "MCA (2026) • CGPA 7.54/10" },
+                    { label: "Shipped", value: "25+ Live Websites on Vercel" },
+                  ].map((row) => (
+                    <div
+                      key={row.label}
+                      className="flex items-baseline justify-between gap-4 border-b border-white/[0.05] pb-3 last:border-b-0 last:pb-0"
+                    >
+                      <dt className="font-mono text-[0.65rem] uppercase tracking-[0.14em] text-[#7a7a82]">
+                        {row.label}
+                      </dt>
+                      <dd className="text-right font-display text-sm font-medium text-[#f5f5f7]">
+                        {row.value}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+
+                {/* Core Stack Pills */}
+                <div className="relative z-10 mt-5 pt-4 border-t border-white/[0.08]">
+                  <span className="mb-2.5 block font-mono text-[0.62rem] uppercase tracking-[0.16em] text-[#7a7a82]">
+                    Core Stack
+                  </span>
+                  <div className="flex flex-wrap gap-1.5">
+                    {[
+                      "Node.js",
+                      "FastAPI",
+                      "PostgreSQL",
+                      "MongoDB",
+                      "Redis",
+                      "Agentic AI",
+                    ].map((tag) => (
+                      <span
+                        key={tag}
+                        className="rounded-full border border-[#d4af6a]/20 bg-[#d4af6a]/[0.07] px-2.5 py-1 font-mono text-[0.64rem] text-[#e6c98e]"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Footer Action Strip */}
+                <div className="relative z-10 mt-6 flex items-center justify-between border-t border-white/[0.08] pt-4">
+                  <span className="inline-flex items-center gap-1.5 font-editorial text-base text-[#c9ccd1]">
+                    <Sparkles size={13} className="text-[#d4af6a]" />
+                    Clean, reliable systems.
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => scrollToSection("contact")}
+                    className="inline-flex cursor-pointer items-center gap-1 font-mono text-[0.66rem] uppercase tracking-[0.12em] text-[#d4af6a] transition-colors hover:text-[#f7e7c4]"
+                  >
+                    Connect
+                    <ArrowUpRight size={13} />
+                  </button>
+                </div>
+              </div>
+            </TiltCard3D>
           </div>
         </div>
       </div>
