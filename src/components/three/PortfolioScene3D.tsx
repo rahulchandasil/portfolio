@@ -82,7 +82,8 @@ function explodeCurve(h: number): number {
  * - Beat 03 (0.66–1.00): Rings snap smoothly back together around a glowing core for the finale.
  */
 function SceneContent({ reducedMotion }: { reducedMotion: boolean }) {
-  const { camera } = useThree();
+  const { camera, size } = useThree();
+  const isMobile = size.width < 768;
   const { pageScrollRef, heroScrollRef, pointerRef } = useScrollAndPointer();
 
   // Gyroscope assembly refs
@@ -156,8 +157,8 @@ function SceneContent({ reducedMotion }: { reducedMotion: boolean }) {
     const postHero = THREE.MathUtils.clamp((s - 0.28) / 0.72, 0, 1);
 
     const targetY = -postHero * 22;
-    const targetX = reducedMotion ? 0 : px * 0.38;
-    const targetZ = 8.6 - explodeCurve(h) * 0.65;
+    const targetX = reducedMotion || isMobile ? 0 : px * 0.38;
+    const targetZ = (isMobile ? 10.6 : 8.6) - explodeCurve(h) * 0.55;
 
     camera.position.x = THREE.MathUtils.lerp(camera.position.x, targetX, delta * 3);
     camera.position.y = THREE.MathUtils.lerp(
@@ -177,23 +178,24 @@ function SceneContent({ reducedMotion }: { reducedMotion: boolean }) {
     // Beat 01: Right behind portrait edge (x = 1.65)
     // Beat 02: Moves left to center-stage left (x = -2.55) so Beat 02 glass cards sit cleanly on right
     // Beat 03: Centers dead-center (x = 0) behind the 4 Production metrics
-    let gx = 1.55;
-    let gy = 0.1;
-    let gz = -2.8;
-    let gScale = 1.0;
+    // Mobile centers and scales the gyroscope so it stays completely inside narrow viewports
+    let gx = isMobile ? 0.0 : 1.55;
+    let gy = isMobile ? 0.85 : 0.1;
+    let gz = isMobile ? -3.4 : -2.8;
+    let gScale = isMobile ? 0.64 : 1.0;
 
     if (h < 0.5) {
       const k = THREE.MathUtils.smoothstep(h, 0.08, 0.48);
-      gx = THREE.MathUtils.lerp(1.55, -2.55, k);
-      gy = THREE.MathUtils.lerp(0.1, 0.05, k);
-      gz = THREE.MathUtils.lerp(-2.8, -1.6, k);
-      gScale = THREE.MathUtils.lerp(1.0, 1.12, k);
+      gx = THREE.MathUtils.lerp(isMobile ? 0.0 : 1.55, isMobile ? 0.0 : -2.55, k);
+      gy = THREE.MathUtils.lerp(isMobile ? 0.85 : 0.1, isMobile ? 0.0 : 0.05, k);
+      gz = THREE.MathUtils.lerp(isMobile ? -3.4 : -2.8, isMobile ? -2.8 : -1.6, k);
+      gScale = THREE.MathUtils.lerp(isMobile ? 0.64 : 1.0, isMobile ? 0.72 : 1.12, k);
     } else {
       const k = THREE.MathUtils.smoothstep(h, 0.52, 0.92);
-      gx = THREE.MathUtils.lerp(-2.55, 0.0, k);
-      gy = THREE.MathUtils.lerp(0.05, 0.15, k);
-      gz = THREE.MathUtils.lerp(-1.6, -2.9, k);
-      gScale = THREE.MathUtils.lerp(1.12, 1.06, k);
+      gx = THREE.MathUtils.lerp(isMobile ? 0.0 : -2.55, 0.0, k);
+      gy = THREE.MathUtils.lerp(isMobile ? 0.0 : 0.05, 0.15, k);
+      gz = THREE.MathUtils.lerp(isMobile ? -2.8 : -1.6, -2.9, k);
+      gScale = THREE.MathUtils.lerp(isMobile ? 0.72 : 1.12, isMobile ? 0.68 : 1.06, k);
     }
 
     if (gyroRootRef.current) {

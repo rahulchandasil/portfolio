@@ -150,7 +150,7 @@ export function TechRibbon3DSection() {
     <section
       id="tech-stack"
       ref={sectionRef}
-      className="relative overflow-hidden border-y border-white/[0.07] py-24 sm:py-28"
+      className="relative overflow-hidden border-y border-white/[0.07] py-16 sm:py-24 lg:py-28"
     >
       {/* Clean transparent champagne studio glow (zero section blur so 3D stays razor-sharp) */}
       <div

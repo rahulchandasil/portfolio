@@ -129,18 +129,18 @@ export function Navbar() {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-            className="overflow-hidden border-b border-white/10 bg-bg-elevated/95 backdrop-blur-2xl lg:hidden"
+            className="overflow-hidden border-b border-white/10 bg-[#060607]/95 backdrop-blur-2xl lg:hidden"
           >
-            <ul className="section-container flex flex-col gap-1.5 py-6">
+            <ul className="section-container flex flex-col gap-1.5 py-5">
               {NAV_ITEMS.map((item) => (
                 <li key={item.href}>
                   <button
                     type="button"
                     onClick={() => handleNavClick(item.href)}
                     className={cn(
-                      "w-full rounded-xl px-4 py-3 text-left text-sm font-semibold uppercase tracking-wider transition-all cursor-pointer",
+                      "w-full rounded-xl px-4 py-3 text-left text-xs font-semibold uppercase tracking-[0.14em] transition-all cursor-pointer",
                       activeSection === item.href
-                        ? "bg-primary/15 border border-primary/20 text-text"
+                        ? "bg-[#d4af6a]/12 border border-[#d4af6a]/30 text-[#f7e7c4]"
                         : "text-text-muted hover:text-text hover:bg-white/[0.03]"
                     )}
                   >

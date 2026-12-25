@@ -22,7 +22,7 @@ export function Footer() {
   return (
     <footer
       ref={containerRef}
-      className="relative overflow-hidden border-t border-white/[0.08] bg-gradient-to-b from-transparent via-[#08080a]/75 to-[#050506] pt-24 pb-10"
+      className="relative overflow-hidden border-t border-white/[0.08] bg-gradient-to-b from-transparent via-[#08080a]/75 to-[#050506] pt-16 pb-8 sm:pt-24 sm:pb-10"
     >
       {/* Subtle studio champagne horizon glow */}
       <div

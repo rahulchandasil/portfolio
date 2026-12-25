@@ -51,12 +51,12 @@ export function HeroPortrait3D() {
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={handleLeave}
       style={{ perspective: 1400 }}
-      className="relative mx-auto flex w-full max-w-[320px] items-center justify-center sm:max-w-[375px]"
+      className="relative mx-auto flex w-full max-w-[205px] items-center justify-center sm:max-w-[270px] lg:max-w-[375px]"
     >
       {/* Soft warm champagne ambient halo */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -inset-8 rounded-[3rem] bg-[radial-gradient(circle_at_50%_40%,rgba(212,175,106,0.22),rgba(255,255,255,0.04)_45%,transparent_72%)] blur-2xl"
+        className="pointer-events-none absolute -inset-5 sm:-inset-8 rounded-[2.5rem] sm:rounded-[3rem] bg-[radial-gradient(circle_at_50%_40%,rgba(212,175,106,0.22),rgba(255,255,255,0.04)_45%,transparent_72%)] blur-2xl"
       />
 
       {/* Tilting spatial glass stage */}
@@ -72,13 +72,13 @@ export function HeroPortrait3D() {
         <div
           aria-hidden="true"
           style={{ transform: "translateZ(-28px) scale(0.96)" }}
-          className="pointer-events-none absolute inset-0 rounded-[2.25rem] border border-[#d4af6a]/25 bg-black/50 shadow-[0_40px_90px_-20px_rgba(0,0,0,0.95)]"
+          className="pointer-events-none absolute inset-0 rounded-[1.75rem] sm:rounded-[2.25rem] border border-[#d4af6a]/25 bg-black/50 shadow-[0_40px_90px_-20px_rgba(0,0,0,0.95)]"
         />
 
         {/* Primary titanium frosted frame */}
-        <div className="relative rounded-[2.1rem] border border-white/15 bg-gradient-to-b from-white/[0.11] via-white/[0.03] to-white/[0.06] p-[1.5px] shadow-[0_38px_90px_-24px_rgba(0,0,0,0.96),0_0_50px_-20px_rgba(212,175,106,0.25)]">
-          <div className="relative overflow-hidden rounded-[2rem] bg-[#0a0a0d] p-2">
-            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[1.55rem] bg-[#141418]">
+        <div className="relative rounded-[1.65rem] sm:rounded-[2.1rem] border border-white/15 bg-gradient-to-b from-white/[0.11] via-white/[0.03] to-white/[0.06] p-[1.5px] shadow-[0_38px_90px_-24px_rgba(0,0,0,0.96),0_0_50px_-20px_rgba(212,175,106,0.25)]">
+          <div className="relative overflow-hidden rounded-[1.55rem] sm:rounded-[2rem] bg-[#0a0a0d] p-1.5 sm:p-2">
+            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[1.25rem] sm:rounded-[1.55rem] bg-[#141418]">
               <motion.img
                 src={SITE.profileImage}
                 alt={`${SITE.name} — ${SITE.role}`}
@@ -96,7 +96,7 @@ export function HeroPortrait3D() {
               {/* Inner razor hairline rim */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 rounded-[1.55rem] ring-1 ring-inset ring-white/15"
+                className="pointer-events-none absolute inset-0 rounded-[1.25rem] sm:rounded-[1.55rem] ring-1 ring-inset ring-white/15"
               />
 
               {/* Pointer-tracked studio light sweep */}
@@ -109,17 +109,17 @@ export function HeroPortrait3D() {
               {/* Minimal luxury glass nameplate */}
               <div
                 style={{ transform: "translateZ(24px)" }}
-                className="absolute inset-x-3.5 bottom-3.5 flex items-center justify-between rounded-2xl border border-white/12 bg-black/55 px-4 py-3 backdrop-blur-xl"
+                className="absolute inset-x-2 bottom-2 sm:inset-x-3.5 sm:bottom-3.5 flex items-center justify-between rounded-xl sm:rounded-2xl border border-white/12 bg-black/60 px-2.5 py-2 sm:px-4 sm:py-3 backdrop-blur-xl"
               >
-                <div>
-                  <p className="font-display text-sm font-semibold tracking-tight text-[#f5f5f7]">
+                <div className="min-w-0">
+                  <p className="truncate font-display text-[0.72rem] sm:text-sm font-semibold tracking-tight text-[#f5f5f7]">
                     {SITE.name}
                   </p>
-                  <p className="font-mono text-[0.66rem] tracking-wide text-[#d4af6a]">
+                  <p className="truncate font-mono text-[0.55rem] sm:text-[0.66rem] tracking-wide text-[#d4af6a]">
                     Backend &amp; AI Engineer
                   </p>
                 </div>
-                <span className="h-2 w-2 rounded-full bg-[#d4af6a] shadow-[0_0_12px_rgba(212,175,106,0.9)]" />
+                <span className="ml-1.5 h-1.5 w-1.5 sm:h-2 sm:w-2 shrink-0 rounded-full bg-[#d4af6a] shadow-[0_0_12px_rgba(212,175,106,0.9)]" />
               </div>
             </div>
           </div>

@@ -235,7 +235,7 @@ export function HowIWorkSection() {
     <section
       id="process"
       ref={sectionRef}
-      className="relative overflow-hidden py-28 sm:py-36"
+      className="relative overflow-hidden py-20 sm:py-28 lg:py-36"
     >
       {/* Subtle studio champagne atmosphere */}
       <div
